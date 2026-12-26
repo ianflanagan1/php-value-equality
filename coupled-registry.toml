@@ -1,0 +1,12 @@
+version = 1
+
+["COUPLED:equality-pairs:"]
+relations = ["equality subset-of key"]
+why = "KeyTest holds Key::of() to agreeing with Equality::equal() on every pair EqualityTest compares, so every value EqualityTest compares is in KeyTest too"
+
+# Written by coupled --update: each group as it was last reviewed. Don't edit below this line.
+
+[reviewed."COUPLED:equality-pairs:"]
+definition = "ff43446a43827e65"
+"COUPLED:equality-pairs: equality" = {}
+"COUPLED:equality-pairs: key" = {}
