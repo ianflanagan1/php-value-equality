@@ -19,7 +19,7 @@ Run each as `devbox run -- task <name>`:
 | `fix` | Every fixer, fixes applied: `composer install`, Rector (the PHP-version set and name-all-arguments) and Pint. Fails only when a tool errors, never on a finding it can't fix |
 | `fix:check` | The same without fixing: Rector `--dry-run` and Pint `--test`; fails if either would change a file |
 | `lint` | The project's own rules: `composer validate`, the pinned PHP, `php-ianf-strict-baseline verify`, no comment that turns a check off, no tool settings of the project's own, and `coupled` |
-| `analyze` | PHPStan (level 10, with php-ianf-strict-baseline's rules), deptrac and `composer audit` |
+| `analyze` | PHPStan (level 10, with php-ianf-strict-baseline's rules) and `composer audit` |
 | `test:unit` | PHPUnit, every test not in the `integration` group |
 | `test:all` (alias `test`) | PHPUnit, every test |
 | `test:mutation` | Infection over `src/`, at 100% MSI and 100% covered MSI |
@@ -35,7 +35,7 @@ The tools, tasks and settings come from php-preset-ianf-strict-2
 `Taskfile.project.yml`. The architecture, PHPStan and Pint rules are
 php-ianf-strict-baseline's, which the preset requires; its README sets out the
 roles and the rules. Change a check there, not here: the project has no
-`phpstan.neon`, `deptrac.yaml`, `pint.json` or `phpunit.xml`, and `lint` refuses
+`phpstan.neon`, `pint.json` or `phpunit.xml`, and `lint` refuses
 them. The tools keep their caches in `cache/`, which `.gitignore` ignores;
 `php-ianf-strict-baseline verify` fails without the line.
 

@@ -59,7 +59,7 @@ tasks:
       - task -t {{.PRESET_TASKS}} lint
 
   analyze:
-    desc: PHPStan, deptrac and composer audit; reports, fixes nothing
+    desc: PHPStan and composer audit; reports, fixes nothing
     cmds:
       - task -t {{.PRESET_TASKS}} analyze
 
