@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "60f56ea2546f50124c3111afcb9e0bee",
+    "content-hash": "8547f4090b9d9a0f00faa1faa375580c",
     "packages": [
         {
             "name": "ianflanagan1/php-result-type",
@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "ffb95fc588eb710512a58d0c7a6beb262782bc8c"
+                "reference": "aa91fea5a2970fd5cbfdf717b231da649cee48cd"
             },
             "require": {
                 "php": "^8.5"
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "dd383012777808abacf034f5e6306c9f563c38aa"
+                "reference": "3c7b89c46b318e5ed220cc1048100c3a3645097a"
             },
             "require": {
                 "php": "^8.5"
@@ -527,7 +527,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "94d6cd0f7b0b8f7351625270faa5679439361222"
+                "reference": "8767b244049215581684b5e29e28d2c75f8af0d0"
             },
             "require": {
                 "ianflanagan1/phpstan-no-dependency-cycles-between-classes": "dev-main",
@@ -539,6 +539,7 @@
                 "ianflanagan1/phpstan-no-static-methods-taking-their-own-class": "dev-main",
                 "ianflanagan1/phpstan-no-static-state-outside-listed-paths": "dev-main",
                 "ianflanagan1/phpstan-only-checked-phpdoc-tags": "dev-main",
+                "ianflanagan1/rector-add-override-attributes": "dev-main",
                 "ianflanagan1/rector-name-all-arguments": "dev-main",
                 "ianflanagan1/rector-name-foreach-values-after-plural-variables-and-properties": "dev-main",
                 "ianflanagan1/rector-replace-scalar-conversion-functions-with-casts": "dev-main",
@@ -1085,6 +1086,54 @@
                 "phpstan-extension",
                 "phpstan-rule",
                 "static analysis"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "ianflanagan1/rector-add-override-attributes",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/rector-rules/add-override-attributes",
+                "reference": "8e3f303b994ce62b1f8bfa8cb0c1c98081e4c17b"
+            },
+            "require": {
+                "php": "^8.3",
+                "rector/rector": "^2.8"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "laravel/pint": "^1.32",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "rector-extension",
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\RectorRules\\AddOverrideAttributes\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\RectorRules\\AddOverrideAttributes\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "A Rector rule that adds the Override attribute to each method that overrides or implements another and lacks it.",
+            "keywords": [
+                "rector",
+                "rector-extension",
+                "rector-rule",
+                "refactoring"
             ],
             "transport-options": {
                 "relative": false
