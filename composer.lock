@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e3202e6f2ba2539c09db3158f3e71f9",
+    "content-hash": "60f56ea2546f50124c3111afcb9e0bee",
     "packages": [
         {
             "name": "ianflanagan1/php-result-type",
@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "0f2ea57f3d91d8f79486449d43f6b3cebaf77ae1"
+                "reference": "ffb95fc588eb710512a58d0c7a6beb262782bc8c"
             },
             "require": {
                 "php": "^8.5"
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "0ce56421bcf6849f29a38181156ff7fb29e99ec4"
+                "reference": "dd383012777808abacf034f5e6306c9f563c38aa"
             },
             "require": {
                 "php": "^8.5"
@@ -527,7 +527,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "55fe765e778f478aa54fed6114b2e9d4bd1b399c"
+                "reference": "94d6cd0f7b0b8f7351625270faa5679439361222"
             },
             "require": {
                 "ianflanagan1/phpstan-no-dependency-cycles-between-classes": "dev-main",
@@ -541,6 +541,7 @@
                 "ianflanagan1/phpstan-only-checked-phpdoc-tags": "dev-main",
                 "ianflanagan1/rector-name-all-arguments": "dev-main",
                 "ianflanagan1/rector-name-foreach-values-after-plural-variables-and-properties": "dev-main",
+                "ianflanagan1/rector-replace-scalar-conversion-functions-with-casts": "dev-main",
                 "infection/infection": "0.35.15",
                 "laravel/pint": "1.32.3",
                 "php": "^8.5",
@@ -1185,6 +1186,54 @@
                 }
             ],
             "description": "A Rector rule that names each foreach value for the singular of the plural variable or property it loops over.",
+            "keywords": [
+                "rector",
+                "rector-extension",
+                "rector-rule",
+                "refactoring"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "ianflanagan1/rector-replace-scalar-conversion-functions-with-casts",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/rector-rules/replace-scalar-conversion-functions-with-casts",
+                "reference": "de694ac63be8360c83484ab20966814410afc832"
+            },
+            "require": {
+                "php": "^8.3",
+                "rector/rector": "^2.8"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "laravel/pint": "^1.32",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "rector-extension",
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\RectorRules\\ReplaceScalarConversionFunctionsWithCasts\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\RectorRules\\ReplaceScalarConversionFunctionsWithCasts\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "A Rector rule that replaces intval(), floatval(), doubleval(), strval() and boolval() with the casts that do the same.",
             "keywords": [
                 "rector",
                 "rector-extension",

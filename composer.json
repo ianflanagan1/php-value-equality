@@ -32,6 +32,10 @@
             "url": "$HOME/projects/php/rector-rules/name-foreach-values-after-plural-variables-and-properties"
         },
         {
+            "type": "path",
+            "url": "$HOME/projects/php/rector-rules/replace-scalar-conversion-functions-with-casts"
+        },
+        {
             "type": "vcs",
             "url": "https://github.com/ianflanagan1/name-all-arguments"
         },
