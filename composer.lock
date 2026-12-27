@@ -639,7 +639,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "7e4414bb27952fe312ef7c5abcdd410b1b1f1cb5"
+                "reference": "e8269faf9f25f0fd5a6369a91d55a84a43f22201"
             },
             "require": {
                 "ianflanagan1/php-ianf-strict-baseline": "dev-main",
