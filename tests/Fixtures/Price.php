@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpValueEquality\Tests\Fixtures;
 
-use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpResultType\Value;
 
 /**
  * A value object with the same fields as Money, and another class.

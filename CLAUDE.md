@@ -1,6 +1,6 @@
 # php-value-equality
 
-The equality of PHP values by their type and data, `Equality::equal($a, $b)`; the key that agrees with it, `Key::of($value)`; and the assertion that tests with it, `EqualityAssertion::assertEqual($expected, $actual)`. A value says it is one by implementing [php-result-object](https://github.com/ianflanagan1/php-result-object)'s `Value`.
+The equality of PHP values by their type and data, `Equality::equal($a, $b)`; the key that agrees with it, `Key::of($value)`; and the assertion that tests with it, `EqualityAssertion::assertEqual($expected, $actual)`. A value says it is one by implementing [php-result-type](https://github.com/ianflanagan1/php-result-type)'s `Value`.
 
 ## Checks
 
@@ -65,7 +65,7 @@ The package is a library that every other PHP project requires, so nothing in `s
 - This project's tests compare with `EqualityAssertion::assertEqual()`, never `assertEquals()`, or `assertSame()` on an object or an array that holds one.
 - The shared key function is `Key::of()`, which returns a string that two values share exactly when `Equality::equal()` finds them equal. `KeyTest`'s tests named `test_it_agrees_that_…` hold it to that against each pair of the `EqualityTest` test of the same name: add a pair to one file and add it to the other, as the COUPLED markers of the group `equality-pairs` in both mark, and `coupled-registry.toml` describes. A change to what `equal()` reads changes `Key` in the same step.
 - `Key::of()` returns a `Failure` holding a `KeyError` and never throws, for a value that holds an object that is no value (`NotAValue`) or `NAN` (`NotANumber`), since the core throws nothing. Each array has one form of key, integer keys in order and then string keys, because `equal()` finds a list equal to the map with its positions as keys.
-- Every function that can fail, private helpers among them, returns php-result-object's `Success<T>|Failure<E>`, `Success::of($value)` or `Failure::of($error)`, and is marked `#[NoDiscard]`; none returns `T|SomeError`. A caller tells the two apart with `instanceof Success`, which keeps the type arguments of a union, and passes a `Failure` on as it is. An error type implements `ResultErrorInterface`, which extends `Value`: an enum implements it, and a sealed union's interface extends it. Tests assert a failure with `EqualityAssertion::assertEqual(Failure::of(...), ...)`, and unwrap a success by failing the test when it isn't `instanceof Success`.
+- Every function that can fail, private helpers among them, returns php-result-type's `Success<T>|Failure<E>`, `Success::of($value)` or `Failure::of($error)`, and is marked `#[NoDiscard]`; none returns `T|SomeError`. A caller tells the two apart with `instanceof Success`, which keeps the type arguments of a union, and passes a `Failure` on as it is. An error type implements `ResultErrorInterface`, which extends `Value`: an enum implements it, and a sealed union's interface extends it. Tests assert a failure with `EqualityAssertion::assertEqual(Failure::of(...), ...)`, and unwrap a success by failing the test when it isn't `instanceof Success`.
 
 Parallel agent sessions each work in a slot of the agent worktree pool
 (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by

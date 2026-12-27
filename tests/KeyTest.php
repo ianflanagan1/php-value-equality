@@ -6,9 +6,9 @@ namespace IanFlanagan\PhpValueEquality\Tests;
 
 use Closure;
 use DateTimeImmutable;
-use IanFlanagan\PhpResultObject\Failure;
-use IanFlanagan\PhpResultObject\Success;
-use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpResultType\Failure;
+use IanFlanagan\PhpResultType\Success;
+use IanFlanagan\PhpResultType\Value;
 use IanFlanagan\PhpValueEquality\Equality;
 use IanFlanagan\PhpValueEquality\Key;
 use IanFlanagan\PhpValueEquality\KeyError;

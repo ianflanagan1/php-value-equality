@@ -1,6 +1,6 @@
 # php-value-equality
 
-The equality of PHP values by their type and data, `Equality::equal($a, $b)`; the key that agrees with it, `Key::of($value)`; and the assertion that tests with it, `EqualityAssertion::assertEqual($expected, $actual)`. A value says it is one by implementing [php-result-object](https://github.com/ianflanagan1/php-result-object)'s `Value`.
+The equality of PHP values by their type and data, `Equality::equal($a, $b)`; the key that agrees with it, `Key::of($value)`; and the assertion that tests with it, `EqualityAssertion::assertEqual($expected, $actual)`. A value says it is one by implementing [php-result-type](https://github.com/ianflanagan1/php-result-type)'s `Value`.
 
 | Class | What it is | Where |
 |---|---|---|
@@ -29,7 +29,7 @@ Equality::equal(1, 1.0);                                                       /
 Equality is defined on values alone: scalars, strings, enum cases, value objects, and lists and maps of them. Every value object, sealed union and error type says it is one by implementing `Value`, a sealed union through its interface:
 
 ```php
-use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpResultType\Value;
 
 final readonly class Money implements Value { /* ... */ }
 

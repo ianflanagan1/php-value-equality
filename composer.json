@@ -5,7 +5,7 @@
     "license": "proprietary",
     "require": {
         "php": "^8.5",
-        "ianflanagan1/php-result-object": "dev-main",
+        "ianflanagan1/php-result-type": "dev-main",
         "ianflanagan1/php-test-only": "dev-main"
     },
     "require-dev": {
@@ -37,7 +37,7 @@
         },
         {
             "type": "path",
-            "url": "$HOME/projects/php/php-result-object"
+            "url": "$HOME/projects/php/php-result-type"
         },
         {
             "type": "path",

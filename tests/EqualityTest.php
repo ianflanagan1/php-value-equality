@@ -6,8 +6,8 @@ namespace IanFlanagan\PhpValueEquality\Tests;
 
 use Closure;
 use DateTimeImmutable;
-use IanFlanagan\PhpResultObject\Failure;
-use IanFlanagan\PhpResultObject\Success;
+use IanFlanagan\PhpResultType\Failure;
+use IanFlanagan\PhpResultType\Success;
 use IanFlanagan\PhpValueEquality\Equality;
 use IanFlanagan\PhpValueEquality\KeyError;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\Appointment;

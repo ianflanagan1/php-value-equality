@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpValueEquality\Testing;
 
-use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpResultType\Value;
 use IanFlanagan\PhpTestOnly\TestOnly;
 use IanFlanagan\PhpValueEquality\Equality;
 use PHPUnit\Framework\Assert;

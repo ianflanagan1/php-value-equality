@@ -4,15 +4,15 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9854763002f9261976ec4c8c63f6e9cb",
+    "content-hash": "b29cf36b0febe93f5e7c0d7dcd99789f",
     "packages": [
         {
-            "name": "ianflanagan1/php-result-object",
+            "name": "ianflanagan1/php-result-type",
             "version": "dev-main",
             "dist": {
                 "type": "path",
-                "url": "/Users/ian/projects/php/php-result-object",
-                "reference": "9243c48e5d69cce023de510e216f01f1cf3322d6"
+                "url": "/Users/ian/projects/php/php-result-type",
+                "reference": "fc64b423ad6cc83e79de2529934464e0e0651e96"
             },
             "require": {
                 "php": "^8.5"
@@ -23,18 +23,18 @@
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "IanFlanagan\\PhpResultObject\\": "src/"
+                    "IanFlanagan\\PhpResultType\\": "src/"
                 }
             },
             "autoload-dev": {
                 "psr-4": {
-                    "IanFlanagan\\PhpResultObject\\Tests\\": "tests/"
+                    "IanFlanagan\\PhpResultType\\Tests\\": "tests/"
                 }
             },
             "license": [
                 "proprietary"
             ],
-            "description": "Result object",
+            "description": "A result type for PHP, Success<T>|Failure<E>: the value a function made, or why it made none",
             "transport-options": {
                 "relative": false
             }
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "c6bafe4e5932c5f9744c4c7178106a7ea6bb0ed1"
+                "reference": "5ab0b793f5ef99598bd797a323b94bd6715036a3"
             },
             "require": {
                 "php": "^8.5"
@@ -5849,7 +5849,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "ianflanagan1/php-preset-ianf-strict-2": 20,
-        "ianflanagan1/php-result-object": 20,
+        "ianflanagan1/php-result-type": 20,
         "ianflanagan1/php-test-only": 20
     },
     "prefer-stable": true,

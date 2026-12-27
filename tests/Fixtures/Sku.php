@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpValueEquality\Tests\Fixtures;
 
-use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpResultType\Value;
 
 /**
  * An ID that wraps its text, of the kind a set holds and a map is keyed by.

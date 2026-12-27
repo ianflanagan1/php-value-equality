@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpValueEquality;
 
-use IanFlanagan\PhpResultObject\Failure;
-use IanFlanagan\PhpResultObject\Success;
-use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpResultType\Failure;
+use IanFlanagan\PhpResultType\Success;
+use IanFlanagan\PhpResultType\Value;
 use NoDiscard;
 use UnitEnum;
 
