@@ -29,10 +29,6 @@
         },
         {
             "type": "vcs",
-            "url": "https://github.com/ianflanagan1/php-ianf-strict-baseline"
-        },
-        {
-            "type": "vcs",
             "url": "https://github.com/ianflanagan1/name-all-arguments"
         },
         {

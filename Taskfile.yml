@@ -54,7 +54,7 @@ tasks:
       - task -t {{.PRESET_TASKS}} fix:check
 
   lint:
-    desc: Check the project's own rules (composer.json and its lock, pinned PHP, the baseline's verify, no suppression comments, no settings of its own, coupled markers); reports, fixes nothing
+    desc: Check the project's own rules (composer.json and its lock, pinned PHP, cache/ ignored, no suppression comments, no settings of its own, coupled markers); reports, fixes nothing
     cmds:
       - task -t {{.PRESET_TASKS}} lint
 

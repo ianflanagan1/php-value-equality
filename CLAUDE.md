@@ -18,8 +18,8 @@ Run each as `devbox run -- task <name>`:
 |---|---|
 | `fix` | Every fixer, fixes applied: `composer install`, Rector (the PHP-version set and name-all-arguments) and Pint. Fails only when a tool errors, never on a finding it can't fix |
 | `fix:check` | The same without fixing: Rector `--dry-run` and Pint `--test`; fails if either would change a file |
-| `lint` | The project's own rules: `composer validate`, the pinned PHP, `php-ianf-strict-baseline verify`, no comment that turns a check off, no tool settings of the project's own, and `coupled` |
-| `analyze` | PHPStan (level 10, with php-ianf-strict-baseline's rules) and `composer audit` |
+| `lint` | The project's own rules: `composer validate`, the pinned PHP, `/cache/` in `.gitignore`, no comment that turns a check off, no tool settings of the project's own, and `coupled` |
+| `analyze` | PHPStan (level 10, with the preset's rules) and `composer audit` |
 | `test:unit` | PHPUnit, every test not in the `integration` group |
 | `test:all` (alias `test`) | PHPUnit, every test |
 | `test:mutation` | Infection over `src/`, at 100% MSI and 100% covered MSI |
@@ -32,12 +32,11 @@ The tools, tasks and settings come from php-preset-ianf-strict-2
 (`~/projects/php/presets/php-preset-ianf-strict-2`): `composer.json` requires it in
 `require-dev`, `devbox.json` includes its `plugin.json`, and each task in
 `Taskfile.yml` runs the preset's task of the same name from its
-`Taskfile.project.yml`. The architecture, PHPStan and Pint rules are
-php-ianf-strict-baseline's, which the preset requires; its README sets out the
-roles and the rules. Change a check there, not here: the project has no
+`Taskfile.project.yml`. Its README sets out the
+checks. Change one there, not here: the project has no
 `phpstan.neon`, `pint.json` or `phpunit.xml`, and `lint` refuses
 them. The tools keep their caches in `cache/`, which `.gitignore` ignores;
-`php-ianf-strict-baseline verify` fails without the line.
+`lint` fails without the line.
 
 The preset isn't published yet, so `composer.json` names its checkout through
 `$HOME` in a path repository, which Composer expands, and Composer links it
@@ -61,7 +60,7 @@ The package is a library that every other PHP project requires, so nothing in `s
 
 - The shared equality function is a static method of a final class, `Equality::equal()`, as the shared collection operations will be, since Composer autoloads classes and not functions.
 - A value says it is one by implementing `Value`, which declares nothing. `Equality::equal()` and the assertion take a `Value`, an enum case, an array, a scalar or `null`. Inside an array or a value, an object that is no `Value` equals only the same instance.
-- The shared equality assertion is a plain function, `Testing\EqualityAssertion::assertEqual()`, that throws PHPUnit's `ExpectationFailedException` with both values. It is no PHPUnit constraint, since php-ianf-strict-baseline lets a class extend only what it allows. It takes no message.
+- The shared equality assertion is a plain function, `Testing\EqualityAssertion::assertEqual()`, that throws PHPUnit's `ExpectationFailedException` with both values. It is no PHPUnit constraint, since a constraint extends a PHPUnit class, and a class here shares behaviour by taking collaborators. It takes no message.
 - This project's tests compare with `EqualityAssertion::assertEqual()`, never `assertEquals()`, or `assertSame()` on an object or an array that holds one.
 - The shared key function is `Key::of()`, which returns a string that two values share exactly when `Equality::equal()` finds them equal. `KeyTest`'s tests named `test_it_agrees_that_…` hold it to that against each pair of the `EqualityTest` test of the same name: add a pair to one file and add it to the other, as the COUPLED markers of the group `equality-pairs` in both mark, and `coupled-registry.toml` describes. A change to what `equal()` reads changes `Key` in the same step.
 - `Key::of()` returns a `Failure` holding a `KeyError` and never throws, for a value that holds an object that is no value (`NotAValue`) or `NAN` (`NotANumber`), since the core throws nothing. Each array has one form of key, integer keys in order and then string keys, because `equal()` finds a list equal to the map with its positions as keys.
@@ -74,7 +73,3 @@ so a path to anything outside the repository must not be relative:
 `devbox.json` and `composer.json` both name the preset through `$HOME`, as `composer.json` does the libraries it requires, and each slot installs its own `vendor/` from `composer.lock`.
 
 @~/projects/go/agent-worktrees/AGENT.md
-
-## Depends on a repository being phased out
-
-php-ianf-strict-baseline is being phased out, replaced by the PHP preset. This project still depends on it through the preset: `lint` runs `php-ianf-strict-baseline verify`, PHPStan runs its rules, and `composer.json` lists its GitHub repository, which Composer needs to install it. When its rules move into the preset or a package of their own, drop the repository entry here and follow the preset's new release.
