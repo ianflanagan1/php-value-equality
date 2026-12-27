@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace IanFlanagan\PhpValueEquality\Core;
 
 use IanFlanagan\PhpResultObject\Core\Failure;
-use IanFlanagan\PhpResultObject\Core\Results;
-use IanFlanagan\PhpResultObject\Core\ResultUnion;
 use IanFlanagan\PhpResultObject\Core\Success;
 use IanFlanagan\PhpResultObject\Core\Value;
 use NoDiscard;
@@ -54,10 +52,10 @@ final readonly class Key
      * same instance, or NAN, which equals nothing.
      *
      * @param  Value|UnitEnum|array<array-key, mixed>|string|int|float|bool|null  $value
-     * @return ResultUnion<string, KeyError>
+     * @return Success<string>|Failure<KeyError>
      */
     #[NoDiscard]
-    public static function of(Value|UnitEnum|array|string|int|float|bool|null $value): ResultUnion
+    public static function of(Value|UnitEnum|array|string|int|float|bool|null $value): Success|Failure
     {
         return self::keyOf($value);
     }
@@ -65,9 +63,9 @@ final readonly class Key
     /**
      * What an array or a property holds has no type until it is tested.
      *
-     * @return ResultUnion<string, KeyError>
+     * @return Success<string>|Failure<KeyError>
      */
-    private static function keyOf(mixed $value): ResultUnion
+    private static function keyOf(mixed $value): Success|Failure
     {
         if ($value === null) {
             return Success::of('n');
@@ -100,7 +98,7 @@ final readonly class Key
         if ($value instanceof Value) {
             $properties = self::ofArray(get_object_vars($value));
 
-            return Results::isSuccess($properties)
+            return $properties instanceof Success
                 ? Success::of('o' . self::ofString($value::class) . $properties->value)
                 : $properties;
         }
@@ -114,9 +112,9 @@ final readonly class Key
     }
 
     /**
-     * @return ResultUnion<string, KeyError>
+     * @return Success<string>|Failure<KeyError>
      */
-    private static function ofFloat(float $value): ResultUnion
+    private static function ofFloat(float $value): Success|Failure
     {
         if (is_nan($value)) {
             return Failure::of(KeyError::NotANumber);
@@ -133,15 +131,15 @@ final readonly class Key
 
     /**
      * @param  array<array-key, mixed>  $value
-     * @return ResultUnion<string, KeyError>
+     * @return Success<string>|Failure<KeyError>
      */
-    private static function ofArray(array $value): ResultUnion
+    private static function ofArray(array $value): Success|Failure
     {
         $underIntegers = [];
         $underStrings = [];
         foreach ($value as $key => $element) {
             $elementKey = self::keyOf($element);
-            if (! Results::isSuccess($elementKey)) {
+            if (! $elementKey instanceof Success) {
                 return $elementKey;
             }
 

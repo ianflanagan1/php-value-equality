@@ -7,7 +7,7 @@ namespace IanFlanagan\PhpValueEquality\Tests\Core;
 use Closure;
 use DateTimeImmutable;
 use IanFlanagan\PhpResultObject\Core\Failure;
-use IanFlanagan\PhpResultObject\Core\Results;
+use IanFlanagan\PhpResultObject\Core\Success;
 use IanFlanagan\PhpResultObject\Core\Value;
 use IanFlanagan\PhpValueEquality\Core\Equality;
 use IanFlanagan\PhpValueEquality\Core\Key;
@@ -513,7 +513,7 @@ final class KeyTest extends TestCase
     private function keyOf(Value|UnitEnum|array|string|int|float|bool|null $value): string
     {
         $key = Key::of($value);
-        if (! Results::isSuccess($key)) {
+        if (! $key instanceof Success) {
             $this->fail('Expected a key.');
         }
 
