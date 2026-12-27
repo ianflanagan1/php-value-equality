@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpValueEquality\Core;
+namespace IanFlanagan\PhpValueEquality;
 
-use IanFlanagan\PhpResultObject\Core\Failure;
-use IanFlanagan\PhpResultObject\Core\Success;
-use IanFlanagan\PhpResultObject\Core\Value;
+use IanFlanagan\PhpResultObject\Failure;
+use IanFlanagan\PhpResultObject\Success;
+use IanFlanagan\PhpResultObject\Value;
 use NoDiscard;
 use UnitEnum;
 

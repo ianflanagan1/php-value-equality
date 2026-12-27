@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpValueEquality\Core;
+namespace IanFlanagan\PhpValueEquality;
 
-use IanFlanagan\PhpResultObject\Core\Value;
+use IanFlanagan\PhpResultObject\Value;
 use UnitEnum;
 
 /**

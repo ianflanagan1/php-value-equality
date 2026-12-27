@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpValueEquality\Tests\Core;
+namespace IanFlanagan\PhpValueEquality\Tests;
 
 use Closure;
 use DateTimeImmutable;
-use IanFlanagan\PhpResultObject\Core\Failure;
-use IanFlanagan\PhpResultObject\Core\Success;
-use IanFlanagan\PhpValueEquality\Core\Equality;
-use IanFlanagan\PhpValueEquality\Core\KeyError;
+use IanFlanagan\PhpResultObject\Failure;
+use IanFlanagan\PhpResultObject\Success;
+use IanFlanagan\PhpValueEquality\Equality;
+use IanFlanagan\PhpValueEquality\KeyError;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\Appointment;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\Circle;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\Currency;

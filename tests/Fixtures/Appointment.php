@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace IanFlanagan\PhpValueEquality\Tests\Fixtures;
 
 use DateTimeImmutable;
-use IanFlanagan\PhpResultObject\Core\Value;
+use IanFlanagan\PhpResultObject\Value;
 
 /**
  * A value object that holds an object that is no value, which no value object should: PHP's

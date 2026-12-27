@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpValueEquality\Tests\Testing;
 
-use IanFlanagan\PhpResultObject\Core\Value;
+use IanFlanagan\PhpResultObject\Value;
 use IanFlanagan\PhpValueEquality\Testing\EqualityAssertion;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\Currency;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\LineItem;

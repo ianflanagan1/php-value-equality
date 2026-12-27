@@ -4,8 +4,8 @@ The equality of PHP values by their type and data, `Equality::equal($a, $b)`; th
 
 | Class | What it is | Where |
 |---|---|---|
-| `Core\Equality` | The shared equality function, `Equality::equal($a, $b)`. Derivation code, so code of every role may call it | `src/Core/` |
-| `Core\Key` | The shared key function, `Key::of($value)`: a string two values have in common exactly when they are equal, or a `Failure` holding a `KeyError`. Derivation code | `src/Core/` |
+| `Equality` | The shared equality function, `Equality::equal($a, $b)`. Derivation code, so code of every role may call it | `src/` |
+| `Key` | The shared key function, `Key::of($value)`: a string two values have in common exactly when they are equal, or a `Failure` holding a `KeyError`. Derivation code | `src/` |
 | `Testing\EqualityAssertion` | The shared equality assertion, `EqualityAssertion::assertEqual($expected, $actual)`. Test code, for a project's tests | `src/Testing/` |
 
 ## Equality
@@ -13,7 +13,7 @@ The equality of PHP values by their type and data, `Equality::equal($a, $b)`; th
 Two values are equal when they have the same type and hold the same data. PHP has no operator that says so for two objects: `===` asks whether they are one instance, and `==` converts what their properties hold, so it finds `'1e3'` equal to `'1000'`. `Equality::equal()` is the one comparison of two objects, or of two arrays that hold objects:
 
 ```php
-use IanFlanagan\PhpValueEquality\Core\Equality;
+use IanFlanagan\PhpValueEquality\Equality;
 
 Equality::equal(Money::of(500, Currency::Eur), Money::of(500, Currency::Eur)); // true
 Equality::equal(Money::of(500, Currency::Eur), Price::of(500, Currency::Eur)); // false: another class
@@ -29,7 +29,7 @@ Equality::equal(1, 1.0);                                                       /
 Equality is defined on values alone: scalars, strings, enum cases, value objects, and lists and maps of them. Every value object, sealed union and error type says it is one by implementing `Value`, a sealed union through its interface:
 
 ```php
-use IanFlanagan\PhpResultObject\Core\Value;
+use IanFlanagan\PhpResultObject\Value;
 
 final readonly class Money implements Value { /* ... */ }
 
@@ -46,7 +46,7 @@ It reads a value's properties with `get_object_vars()`, from outside the class, 
 A PHP array finds a value only under an integer or a string, so nothing in PHP finds a value object by its fields. `Key::of()` gives a value its key: a string that two values have in common exactly when `Equality::equal()` finds them equal. The collection types below are built on it, and the tests hold the two functions to agreeing, pair by pair.
 
 ```php
-use IanFlanagan\PhpValueEquality\Core\Key;
+use IanFlanagan\PhpValueEquality\Key;
 
 Key::of(Money::of(500, Currency::Eur)) === Key::of(Money::of(500, Currency::Eur)); // true
 Key::of(1) === Key::of('1');                                                       // false: another type

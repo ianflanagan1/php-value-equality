@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpValueEquality\Core;
+namespace IanFlanagan\PhpValueEquality;
 
-use IanFlanagan\PhpResultObject\Core\ResultErrorInterface;
+use IanFlanagan\PhpResultObject\ResultErrorInterface;
 
 /**
  * Why a value has no key: what the Failure that Key::of() returns holds, and what a shared

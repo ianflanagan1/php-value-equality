@@ -51,7 +51,7 @@ from the root package.
 
 ## Layout
 
-- `src/Core/`: `Equality`, `Key` and `KeyError`, derivation and value code
+- `src/`: `Equality`, `Key` and `KeyError`, derivation and value code
 - `src/Testing/`: `EqualityAssertion`, test code that a project's tests load. It may use PHPUnit, which is in `require-dev` only
 - `tests/`: one test file for each of `Equality`, `Key` and `EqualityAssertion`, and in `tests/Fixtures/` the value objects and enums they compare
 
@@ -59,11 +59,11 @@ The package is a library that every other PHP project requires, so nothing in `s
 
 ## Decisions made
 
-- The shared equality function is a static method of a final class, `Core\Equality::equal()`, as the shared collection operations will be, since Composer autoloads classes and not functions.
-- A value says it is one by implementing `Core\Value`, which declares nothing. `Equality::equal()` and the assertion take a `Value`, an enum case, an array, a scalar or `null`. Inside an array or a value, an object that is no `Value` equals only the same instance.
+- The shared equality function is a static method of a final class, `Equality::equal()`, as the shared collection operations will be, since Composer autoloads classes and not functions.
+- A value says it is one by implementing `Value`, which declares nothing. `Equality::equal()` and the assertion take a `Value`, an enum case, an array, a scalar or `null`. Inside an array or a value, an object that is no `Value` equals only the same instance.
 - The shared equality assertion is a plain function, `Testing\EqualityAssertion::assertEqual()`, that throws PHPUnit's `ExpectationFailedException` with both values. It is no PHPUnit constraint, since php-ianf-strict-baseline lets a class extend only what it allows. It takes no message.
 - This project's tests compare with `EqualityAssertion::assertEqual()`, never `assertEquals()`, or `assertSame()` on an object or an array that holds one.
-- The shared key function is `Core\Key::of()`, which returns a string that two values share exactly when `Equality::equal()` finds them equal. `KeyTest`'s tests named `test_it_agrees_that_…` hold it to that against each pair of the `EqualityTest` test of the same name: add a pair to one file and add it to the other, as the COUPLED markers of the group `equality-pairs` in both mark, and `coupled-registry.toml` describes. A change to what `equal()` reads changes `Key` in the same step.
+- The shared key function is `Key::of()`, which returns a string that two values share exactly when `Equality::equal()` finds them equal. `KeyTest`'s tests named `test_it_agrees_that_…` hold it to that against each pair of the `EqualityTest` test of the same name: add a pair to one file and add it to the other, as the COUPLED markers of the group `equality-pairs` in both mark, and `coupled-registry.toml` describes. A change to what `equal()` reads changes `Key` in the same step.
 - `Key::of()` returns a `Failure` holding a `KeyError` and never throws, for a value that holds an object that is no value (`NotAValue`) or `NAN` (`NotANumber`), since the core throws nothing. Each array has one form of key, integer keys in order and then string keys, because `equal()` finds a list equal to the map with its positions as keys.
 - Every function that can fail, private helpers among them, returns php-result-object's `Success<T>|Failure<E>`, `Success::of($value)` or `Failure::of($error)`, and is marked `#[NoDiscard]`; none returns `T|SomeError`. A caller tells the two apart with `instanceof Success`, which keeps the type arguments of a union, and passes a `Failure` on as it is. An error type implements `ResultErrorInterface`, which extends `Value`: an enum implements it, and a sealed union's interface extends it. Tests assert a failure with `EqualityAssertion::assertEqual(Failure::of(...), ...)`, and unwrap a success by failing the test when it isn't `instanceof Success`.
 

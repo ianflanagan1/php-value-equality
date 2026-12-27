@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpValueEquality\Testing;
 
-use IanFlanagan\PhpResultObject\Core\Value;
-use IanFlanagan\PhpTestOnly\Core\TestOnly;
-use IanFlanagan\PhpValueEquality\Core\Equality;
+use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpTestOnly\TestOnly;
+use IanFlanagan\PhpValueEquality\Equality;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Util\Exporter;
