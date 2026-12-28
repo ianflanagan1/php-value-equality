@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8547f4090b9d9a0f00faa1faa375580c",
+    "content-hash": "a4512af6bf93b66dcb3aaa4df1c50c58",
     "packages": [
         {
             "name": "ianflanagan1/php-result-type",
@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "8295a28be7b50e308dd2fa4745c927a46663a8c8"
+                "reference": "c2ed1bf319bcc57bad9b9f424e86397042310744"
             },
             "require": {
                 "php": "^8.5"
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "3c73df3415e2d00b5d49da8997f6774913b73db8"
+                "reference": "0c24668e74c06ea8aa7cbdff463ce9e3e9a01656"
             },
             "require": {
                 "php": "^8.5"
@@ -533,7 +533,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "6912bd1322038cf278aabef012948f4da13d915b"
+                "reference": "5b47d6174c0f50acfdfb7c6364429a2ec92bf877"
             },
             "require": {
                 "ianflanagan1/phpstan-no-dependency-cycles-between-classes": "dev-main",
@@ -550,6 +550,7 @@
                 "ianflanagan1/rector-add-override-attributes": "dev-main",
                 "ianflanagan1/rector-name-all-arguments": "dev-main",
                 "ianflanagan1/rector-name-foreach-values-after-plural-variables-and-properties": "dev-main",
+                "ianflanagan1/rector-remove-no-discard-attributes": "dev-main",
                 "ianflanagan1/rector-replace-scalar-conversion-functions-with-casts": "dev-main",
                 "infection/infection": "0.35.15",
                 "laravel/pint": "1.32.3",
@@ -1274,13 +1275,13 @@
             "version": "dev-main",
             "source": {
                 "type": "git",
-                "url": "https://github.com/ianflanagan1/name-all-arguments.git",
-                "reference": "5810607d25a8f703fd673ef2a48cec0cd18e5f67"
+                "url": "git@github.com:ianflanagan1/name-all-arguments.git",
+                "reference": "ecad644f6576ac2bd2d22e539e2968d3810595c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ianflanagan1/name-all-arguments/zipball/5810607d25a8f703fd673ef2a48cec0cd18e5f67",
-                "reference": "5810607d25a8f703fd673ef2a48cec0cd18e5f67",
+                "url": "https://api.github.com/repos/ianflanagan1/name-all-arguments/zipball/ecad644f6576ac2bd2d22e539e2968d3810595c9",
+                "reference": "ecad644f6576ac2bd2d22e539e2968d3810595c9",
                 "shasum": ""
             },
             "require": {
@@ -1320,11 +1321,7 @@
                 "rector-rule",
                 "refactoring"
             ],
-            "support": {
-                "source": "https://github.com/ianflanagan1/name-all-arguments/tree/main",
-                "issues": "https://github.com/ianflanagan1/name-all-arguments/issues"
-            },
-            "time": "2026-12-27T08:35:03+00:00"
+            "time": "2026-12-27T23:57:50+00:00"
         },
         {
             "name": "ianflanagan1/rector-name-foreach-values-after-plural-variables-and-properties",
@@ -1365,6 +1362,54 @@
                 }
             ],
             "description": "A Rector rule that names each foreach value for the singular of the plural variable or property it loops over.",
+            "keywords": [
+                "rector",
+                "rector-extension",
+                "rector-rule",
+                "refactoring"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "ianflanagan1/rector-remove-no-discard-attributes",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/rector-rules/remove-no-discard-attributes",
+                "reference": "db53ee8091d7cb19a30cbcb25a2792894e342b9f"
+            },
+            "require": {
+                "php": "^8.3",
+                "rector/rector": "^2.8"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "laravel/pint": "^1.32",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "rector-extension",
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\RectorRules\\RemoveNoDiscardAttributes\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\RectorRules\\RemoveNoDiscardAttributes\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "A Rector rule that removes PHP's NoDiscard attribute, for code whose dropped return values a static check reports.",
             "keywords": [
                 "rector",
                 "rector-extension",

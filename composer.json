@@ -37,6 +37,10 @@
         },
         {
             "type": "path",
+            "url": "$HOME/projects/php/rector-rules/remove-no-discard-attributes"
+        },
+        {
+            "type": "path",
             "url": "$HOME/projects/php/rector-rules/replace-scalar-conversion-functions-with-casts"
         },
         {

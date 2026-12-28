@@ -7,7 +7,6 @@ namespace IanFlanagan\PhpValueEquality;
 use IanFlanagan\PhpResultType\Failure;
 use IanFlanagan\PhpResultType\Success;
 use IanFlanagan\PhpResultType\Value;
-use NoDiscard;
 use UnitEnum;
 
 /**
@@ -54,7 +53,6 @@ final readonly class Key
      * @param  Value|UnitEnum|array<array-key, mixed>|string|int|float|bool|null  $value
      * @return Success<string>|Failure<KeyError>
      */
-    #[NoDiscard]
     public static function of(Value|UnitEnum|array|string|int|float|bool|null $value): Success|Failure
     {
         return self::keyOf($value);
