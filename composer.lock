@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "0e0cbb22907b3c99b2f75577e4f26c289d233167"
+                "reference": "0b1840b665e04230b9af85e403fd56d4f7159557"
             },
             "require": {
                 "php": "^8.5"
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "16b89fe54d56db326f38983767ac5b03edfcb4bf"
+                "reference": "e6a87995172e27f4917fdd9c15f08da4ebc0777c"
             },
             "require": {
                 "php": "^8.5"
@@ -533,7 +533,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/facts/interface-kinds",
-                "reference": "cf0d14d66d77035295b15c1d18d36839a9b86e98"
+                "reference": "b58fa2cc74f80c300e82375739904fb11f13987f"
             },
             "require": {
                 "php": "^8.3",
@@ -545,6 +545,11 @@
                 "phpunit/phpunit": "^12.5"
             },
             "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                }
+            },
             "autoload": {
                 "psr-4": {
                     "IanFlanagan\\PhpFactsInterfaceKinds\\": "src/"
@@ -582,36 +587,36 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "f3adc993429c45867cd40e83aa46cecc493cdbec"
+                "reference": "18731fdc0e0d1b1659d91d27d2b43428454d752e"
             },
             "require": {
-                "ianflanagan1/phpstan-no-array-casts-of-objects": "dev-main",
-                "ianflanagan1/phpstan-no-assert-calls": "dev-main",
-                "ianflanagan1/phpstan-no-boolean-parameters-or-properties": "dev-main",
-                "ianflanagan1/phpstan-no-callable-type": "dev-main",
-                "ianflanagan1/phpstan-no-calls-through-a-name-held-in-a-variable": "dev-main",
-                "ianflanagan1/phpstan-no-computed-includes": "dev-main",
-                "ianflanagan1/phpstan-no-concrete-type-tests-on-open-interfaces": "dev-main",
-                "ianflanagan1/phpstan-no-dependency-cycles-between-classes": "dev-main",
-                "ianflanagan1/phpstan-no-dropped-return-values": "dev-main",
-                "ianflanagan1/phpstan-no-empty-branches": "dev-main",
-                "ianflanagan1/phpstan-no-extends-except-php-exceptions-and-listed-parents": "dev-main",
-                "ianflanagan1/phpstan-no-false-in-union-types": "dev-main",
-                "ianflanagan1/phpstan-no-functions-over-a-complexity-limit": "dev-main",
-                "ianflanagan1/phpstan-no-getters": "dev-main",
-                "ianflanagan1/phpstan-no-implicitly-called-methods": "dev-main",
-                "ianflanagan1/phpstan-no-malformed-value-classes": "dev-main",
-                "ianflanagan1/phpstan-no-match-defaults-or-switches-on-closed-families": "dev-main",
-                "ianflanagan1/phpstan-no-misnamed-foreach-values-over-plural-variables-and-properties": "dev-main",
-                "ianflanagan1/phpstan-no-parameter-changes": "dev-main",
-                "ianflanagan1/phpstan-no-parameter-defaults-except-inherited": "dev-main",
-                "ianflanagan1/phpstan-no-sealed-variants-in-other-namespaces": "dev-main",
-                "ianflanagan1/phpstan-no-static-methods-taking-their-own-class": "dev-main",
-                "ianflanagan1/phpstan-no-static-state-outside-listed-paths": "dev-main",
-                "ianflanagan1/phpstan-no-traits": "dev-main",
-                "ianflanagan1/phpstan-no-tuples": "dev-main",
-                "ianflanagan1/phpstan-only-checked-phpdoc-tags": "dev-main",
-                "ianflanagan1/phpstan-only-promoted-parameters-in-constructors": "dev-main",
+                "ianflanagan1/phpstan-no-array-casts-of-objects": "^0.1",
+                "ianflanagan1/phpstan-no-assert-calls": "^0.1",
+                "ianflanagan1/phpstan-no-boolean-parameters-or-properties": "^0.1",
+                "ianflanagan1/phpstan-no-callable-type": "^0.1",
+                "ianflanagan1/phpstan-no-calls-through-a-name-held-in-a-variable": "^0.1",
+                "ianflanagan1/phpstan-no-computed-includes": "^0.1",
+                "ianflanagan1/phpstan-no-concrete-type-tests-on-open-interfaces": "^0.1",
+                "ianflanagan1/phpstan-no-dependency-cycles-between-classes": "^0.1",
+                "ianflanagan1/phpstan-no-dropped-return-values": "^0.1",
+                "ianflanagan1/phpstan-no-empty-branches": "^0.1",
+                "ianflanagan1/phpstan-no-extends-except-php-exceptions-and-listed-parents": "^0.1",
+                "ianflanagan1/phpstan-no-false-in-union-types": "^0.1",
+                "ianflanagan1/phpstan-no-functions-over-a-complexity-limit": "^0.1",
+                "ianflanagan1/phpstan-no-getters": "^0.1",
+                "ianflanagan1/phpstan-no-implicitly-called-methods": "^0.1",
+                "ianflanagan1/phpstan-no-malformed-value-classes": "^0.1",
+                "ianflanagan1/phpstan-no-match-defaults-or-switches-on-closed-families": "^0.1",
+                "ianflanagan1/phpstan-no-misnamed-foreach-values-over-plural-variables-and-properties": "^0.1",
+                "ianflanagan1/phpstan-no-parameter-changes": "^0.1",
+                "ianflanagan1/phpstan-no-parameter-defaults-except-inherited": "^0.1",
+                "ianflanagan1/phpstan-no-sealed-variants-in-other-namespaces": "^0.1",
+                "ianflanagan1/phpstan-no-static-methods-taking-their-own-class": "^0.1",
+                "ianflanagan1/phpstan-no-static-state-outside-listed-paths": "^0.1",
+                "ianflanagan1/phpstan-no-traits": "^0.1",
+                "ianflanagan1/phpstan-no-tuples": "^0.1",
+                "ianflanagan1/phpstan-only-checked-phpdoc-tags": "^0.1",
+                "ianflanagan1/phpstan-only-promoted-parameters-in-constructors": "^0.1",
                 "ianflanagan1/rector-add-override-attributes": "dev-main",
                 "ianflanagan1/rector-make-classes-final": "dev-main",
                 "ianflanagan1/rector-name-all-arguments": "dev-main",
@@ -646,7 +651,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-array-casts-of-objects",
-                "reference": "b4beeaab52ce342e52fe3793d79c0c4b8f0b789f"
+                "reference": "ee3273ebea232225f1231730a80008f44f235235"
             },
             "require": {
                 "php": "^8.3",
@@ -660,6 +665,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -705,7 +713,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-assert-calls",
-                "reference": "df685d972c023b4281f58d7d15a103bdcd0bf1e2"
+                "reference": "577556ac7d446ccaacb5a7ade6f66f36fbe11f6f"
             },
             "require": {
                 "php": "^8.3",
@@ -717,6 +725,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -762,7 +773,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-boolean-parameters-or-properties",
-                "reference": "d6d5c3af62aea43e8c135717b1cfa89a7b40eaf9"
+                "reference": "f830a7555044bcba369e882df67845bfa6a4e05a"
             },
             "require": {
                 "php": "^8.3",
@@ -776,6 +787,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -821,7 +835,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-callable-type",
-                "reference": "9a716c64da692702deb21e1a7f6b90b87fa1af71"
+                "reference": "5674283f554985cd6050dc987b9b88b7a063b090"
             },
             "require": {
                 "php": "^8.3",
@@ -833,6 +847,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -878,7 +895,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-calls-through-a-name-held-in-a-variable",
-                "reference": "5d5b51911f2ef04565cc4039518eecdbda6f01b8"
+                "reference": "820dfd0632fb0f1efab32c797bb9bae4a44e41a3"
             },
             "require": {
                 "php": "^8.3",
@@ -890,6 +907,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -934,7 +954,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-computed-includes",
-                "reference": "55413bd206cf841034ef7379f485abff82646572"
+                "reference": "38ccd41f6e31963e8ef5f3420b71e2801991c1ab"
             },
             "require": {
                 "php": "^8.3",
@@ -948,6 +968,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -993,10 +1016,10 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-concrete-type-tests-on-open-interfaces",
-                "reference": "a8c1e62b40bc81a04124a2d9f7f04ea99f51cdd3"
+                "reference": "cbeb761c4633d3019977b9688f56664740278381"
             },
             "require": {
-                "ianflanagan1/php-facts-interface-kinds": "dev-main",
+                "ianflanagan1/php-facts-interface-kinds": "^0.1",
                 "php": "^8.3",
                 "phpstan/phpstan": "^2.4"
             },
@@ -1008,6 +1031,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1053,7 +1079,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-dependency-cycles-between-classes",
-                "reference": "c095c72481cf7783489de88931256199172cc1c3"
+                "reference": "9a24402bae225900b9ac4c6dea1c60e2340d0b50"
             },
             "require": {
                 "php": "^8.3",
@@ -1066,6 +1092,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1112,7 +1141,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-dropped-return-values",
-                "reference": "2abdacdb27a50912c6311f763d0945e3f9f442b2"
+                "reference": "6cc089a5325100e78c6406811ef4dcb7eacfd82f"
             },
             "require": {
                 "php": "^8.3",
@@ -1125,6 +1154,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1174,7 +1206,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-empty-branches",
-                "reference": "f24ef3c4325042069030743c490c68c1c1ccf40d"
+                "reference": "80613bb2887ef43df84527ffeac8eda6d5488f56"
             },
             "require": {
                 "php": "^8.3",
@@ -1188,6 +1220,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1233,7 +1268,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-extends-except-php-exceptions-and-listed-parents",
-                "reference": "672e6ec6cec2f41bf6931b49ef304bc047737e96"
+                "reference": "996bcb6018aa5dbf23e62f1d7fe99dec8a0a6453"
             },
             "require": {
                 "php": "^8.3",
@@ -1245,6 +1280,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1290,7 +1328,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-false-in-union-types",
-                "reference": "a29e2e06a48df9475c182a9c5e3581a7395cc599"
+                "reference": "6c9c3b441c8af93b874fd73556a4c1d070b93e88"
             },
             "require": {
                 "php": "^8.3",
@@ -1304,6 +1342,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1349,7 +1390,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-functions-over-a-complexity-limit",
-                "reference": "ff9e9bd12b6a8fe2866d9a23995f4d19827660a1"
+                "reference": "f9e9b98598be74bbe4a5db98d07d660c49ad5ef0"
             },
             "require": {
                 "php": "^8.3",
@@ -1363,6 +1404,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1408,7 +1452,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-getters",
-                "reference": "47dbd7e15a5bd085c5e0b69dae4f877628990168"
+                "reference": "39e54d97a01e8f2989a1e44d5c00708f506493ba"
             },
             "require": {
                 "php": "^8.3",
@@ -1421,6 +1465,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1466,7 +1513,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-implicitly-called-methods",
-                "reference": "b7574e62d75568517ab854053c451037592304c6"
+                "reference": "7393ce3f026927a53adf4f625be6713307d5b5e8"
             },
             "require": {
                 "php": "^8.3",
@@ -1479,6 +1526,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1526,7 +1576,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-malformed-value-classes",
-                "reference": "7ddb3ffacdbe4e6506a08045f2b9892187344cd0"
+                "reference": "2cccaca92a1bedf988d2f6ab199b7c01fbaaf8ee"
             },
             "require": {
                 "php": "^8.3",
@@ -1540,6 +1590,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1585,7 +1638,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-match-defaults-or-switches-on-closed-families",
-                "reference": "dedf5a7cefbb036f797a20441ac4b2ad4c861e09"
+                "reference": "1cb400d3d62a4816ba7479f5d3ba84db7124a984"
             },
             "require": {
                 "php": "^8.3",
@@ -1598,6 +1651,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1645,7 +1701,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-misnamed-foreach-values-over-plural-variables-and-properties",
-                "reference": "d8014d67bea042a98f515c5c76e4f01ebf318c4f"
+                "reference": "dc22af1f0e54d2e70c1b071a4820500e60bc8922"
             },
             "require": {
                 "doctrine/inflector": "^2.1",
@@ -1659,6 +1715,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1705,7 +1764,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-parameter-changes",
-                "reference": "2d978878b2e5590a1cb00e49c93cc7540dcb4ca1"
+                "reference": "1ceda4e378258895bb85179ba818f744bb274137"
             },
             "require": {
                 "php": "^8.3",
@@ -1719,6 +1778,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1764,7 +1826,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-parameter-defaults-except-inherited",
-                "reference": "0d2b0f5c8519883864d5d3136936b6f74d8080a2"
+                "reference": "0a96d6be0199b69510cfca7eb5adc9f0ea5eeb13"
             },
             "require": {
                 "php": "^8.3",
@@ -1777,6 +1839,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1822,7 +1887,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-sealed-variants-in-other-namespaces",
-                "reference": "d259c638812d9717e672bbffb84e1a148d475f62"
+                "reference": "6eaef45bcc675725fe478bacc12a4911962ecad9"
             },
             "require": {
                 "php": "^8.3",
@@ -1836,6 +1901,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1881,7 +1949,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-static-methods-taking-their-own-class",
-                "reference": "6dd1c203180a9f33fab569b6d1cee720454b8648"
+                "reference": "808e57dd1831b00ff8746c5ac168a907b4c1cc0f"
             },
             "require": {
                 "php": "^8.3",
@@ -1894,6 +1962,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1939,7 +2010,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-static-state-outside-listed-paths",
-                "reference": "74cda66132452148d64a687e80430bb17d30a98e"
+                "reference": "ac8ca0e38e5813cce0294c89113d938c7d4ab6b1"
             },
             "require": {
                 "php": "^8.3",
@@ -1952,6 +2023,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -1998,7 +2072,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-traits",
-                "reference": "d93c9bd0a67e4e483d15213880fbee9a6e4df5b7"
+                "reference": "40aa5d1da6a29f17dc71436271db3e0bd6c3e003"
             },
             "require": {
                 "php": "^8.3",
@@ -2012,6 +2086,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -2057,7 +2134,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-tuples",
-                "reference": "b22abb7433bc13b3f681c69990a71db80ac0d062"
+                "reference": "30fb085081abf88bc626d0511f55e44edb06f0bb"
             },
             "require": {
                 "php": "^8.3",
@@ -2071,6 +2148,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -2116,7 +2196,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/only-checked-phpdoc-tags",
-                "reference": "4060d0a3949e89522e73ac6d7139ad0cc8998720"
+                "reference": "dd6cfab8b49020bc80f34d56682b849f883968d6"
             },
             "require": {
                 "php": "^8.3",
@@ -2128,6 +2208,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -2173,7 +2256,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/only-promoted-parameters-in-constructors",
-                "reference": "be7cfa882975bf209386f759836ff3d09f9f4fdf"
+                "reference": "ce5f6215eae14e580c88bd96842f8543d066398e"
             },
             "require": {
                 "php": "^8.3",
@@ -2187,6 +2270,9 @@
             },
             "type": "phpstan-extension",
             "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
                 "phpstan": {
                     "includes": [
                         "rules.neon"
@@ -2232,7 +2318,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/rector-rules/add-override-attributes",
-                "reference": "6a25d1172f04c5de9f36441cce525c93c7d109a1"
+                "reference": "d548dab81ed7d0779111266bfa7962d3f25b992d"
             },
             "require": {
                 "php": "^8.3",
@@ -2280,7 +2366,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/rector-rules/make-classes-final",
-                "reference": "032057ee8acfdf1405e3a2f1eef679bf8d30d59b"
+                "reference": "8cbefe3e81da67c5761d139af2d39678cce19ee4"
             },
             "require": {
                 "php": "^8.3",
@@ -2381,7 +2467,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/rector-rules/name-foreach-values-after-plural-variables-and-properties",
-                "reference": "4551ab051a906443f724dee414086253ab2e74d8"
+                "reference": "94a6f97d72679be51f1d21146ffc2bd9658b204e"
             },
             "require": {
                 "ianflanagan1/phpstan-no-misnamed-foreach-values-over-plural-variables-and-properties": "dev-main",
@@ -2430,7 +2516,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/rector-rules/remove-no-discard-attributes",
-                "reference": "3746e28923473e8959401144cc45718e847d4d5d"
+                "reference": "49c989f0d63790d7bb587e3329369b4e2f699aa8"
             },
             "require": {
                 "php": "^8.3",
@@ -2478,7 +2564,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/rector-rules/replace-scalar-conversion-functions-with-casts",
-                "reference": "de694ac63be8360c83484ab20966814410afc832"
+                "reference": "5a0fbeaf630280addbdb6520975855703727e3a3"
             },
             "require": {
                 "php": "^8.3",
