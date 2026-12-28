@@ -39,12 +39,15 @@ final readonly class EqualityAssertion
     ): void {
         $equal = Equality::equal($expected, $actual);
         if (! $equal) {
-            throw new ExpectationFailedException('Failed asserting that two values are equal.', new ComparisonFailure(
-                $expected,
-                $actual,
-                Exporter::export($expected),
-                Exporter::export($actual),
-            ));
+            throw new ExpectationFailedException(
+                'Failed asserting that two values are equal.',
+                new ComparisonFailure(
+                    $expected,
+                    $actual,
+                    Exporter::export($expected),
+                    Exporter::export($actual),
+                ),
+            );
         }
 
         // PHPUnit counts assertions only through its own, and calls a test that makes none risky.

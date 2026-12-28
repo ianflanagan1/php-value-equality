@@ -72,7 +72,9 @@ final readonly class Key
             is_float($value) => self::ofFloat($value),
             is_string($value) => Success::of(self::ofString($value)),
             is_array($value) => self::ofArray($value),
-            $value instanceof UnitEnum => Success::of('e' . self::ofString($value::class) . self::ofString($value->name)),
+            $value instanceof UnitEnum => Success::of(
+                'e' . self::ofString($value::class) . self::ofString($value->name),
+            ),
             $value instanceof Value => self::ofValue($value),
             default => Failure::of(KeyError::NotAValue),
         };
@@ -140,6 +142,11 @@ final readonly class Key
             ksort($underStrings, SORT_STRING);
         }
 
-        return Success::of('a' . count($value) . ':' . implode(separator: '', array: $underIntegers) . implode(separator: '', array: $underStrings));
+        return Success::of(
+            'a' . count($value) . ':' . implode(separator: '', array: $underIntegers) . implode(
+                separator: '',
+                array: $underStrings,
+            ),
+        );
     }
 }

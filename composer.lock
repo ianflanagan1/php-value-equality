@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "000a66f3f9d6432fc65a9a45363ed2fc",
+    "content-hash": "be6dfbf1f8fd1e762fbae3ece3d08ccf",
     "packages": [
         {
             "name": "ianflanagan1/php-result-type",
@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "5967a9d00341d8eeed19104ebb8215204e01f8e7"
+                "reference": "326ee446fd0f6752a184ae677853d646e29da3ae"
             },
             "require": {
                 "php": "^8.5"
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "6933aa5b36716499f2cd85cf214be3b97bf598f5"
+                "reference": "b4a3f10d20d6b4e8d2a3ddd7ba9080c91170f77e"
             },
             "require": {
                 "php": "^8.5"
@@ -824,6 +824,54 @@
             "published-time": "2026-12-03T17:54:39+00:00"
         },
         {
+            "name": "ianflanagan1/php-cs-fixer-make-calls-single-or-multi-line",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/php-cs-fixer-rules/make-calls-single-or-multi-line",
+                "reference": "cec64eeaa2567faef12273568441be33fc70cac4"
+            },
+            "require": {
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "laravel/pint": "^1.32",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\PhpCsFixerRules\\MakeCallsSingleOrMultiLine\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\PhpCsFixerRules\\MakeCallsSingleOrMultiLine\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "A PHP-CS-Fixer rule that decides whether each call's arguments go on one line or on a line each, ignoring the line breaks the author wrote.",
+            "keywords": [
+                "coding-standard",
+                "fixer",
+                "php-cs-fixer",
+                "php-cs-fixer-custom-fixer"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
             "name": "ianflanagan1/php-facts-interface-kinds",
             "version": "dev-main",
             "dist": {
@@ -883,10 +931,11 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "471af09c60a2e5ef43327866a9f54e8407df361f"
+                "reference": "9c3268267f4227bc2bf8846a6071b071055c16b7"
             },
             "require": {
                 "friendsofphp/php-cs-fixer": "3.95.33",
+                "ianflanagan1/php-cs-fixer-make-calls-single-or-multi-line": "dev-main",
                 "ianflanagan1/phpstan-no-array-casts-of-objects": "^0.1",
                 "ianflanagan1/phpstan-no-array-functions": "dev-main",
                 "ianflanagan1/phpstan-no-array-walks": "dev-main",
@@ -4302,7 +4351,7 @@
             "version": "dev-main",
             "source": {
                 "type": "git",
-                "url": "git@github.com:ianflanagan1/name-all-arguments.git",
+                "url": "https://github.com/ianflanagan1/name-all-arguments.git",
                 "reference": "52506df58a901e781e1936704446f4bf2ef5e18a"
             },
             "dist": {
@@ -4348,6 +4397,10 @@
                 "rector-rule",
                 "refactoring"
             ],
+            "support": {
+                "source": "https://github.com/ianflanagan1/name-all-arguments/tree/main",
+                "issues": "https://github.com/ianflanagan1/name-all-arguments/issues"
+            },
             "time": "2026-12-28T08:11:58+00:00"
         },
         {

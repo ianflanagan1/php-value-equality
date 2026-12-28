@@ -29,6 +29,10 @@
         },
         {
             "type": "path",
+            "url": "$HOME/projects/php/php-cs-fixer-rules/*"
+        },
+        {
+            "type": "path",
             "url": "$HOME/projects/php/php-rule-exemptions"
         },
         {
