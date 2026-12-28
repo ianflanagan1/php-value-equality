@@ -25,11 +25,19 @@
         },
         {
             "type": "path",
+            "url": "$HOME/projects/php/facts/interface-kinds"
+        },
+        {
+            "type": "path",
             "url": "$HOME/projects/php/phpstan-rules/*"
         },
         {
             "type": "path",
             "url": "$HOME/projects/php/rector-rules/add-override-attributes"
+        },
+        {
+            "type": "path",
+            "url": "$HOME/projects/php/rector-rules/make-classes-final"
         },
         {
             "type": "path",
