@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8c1680a007d4bcc4577ff1cb1b80175e",
+    "content-hash": "cbe310d3fcd00ceb8154bc4a7ce7ceae",
     "packages": [
         {
             "name": "ianflanagan1/php-result-type",
