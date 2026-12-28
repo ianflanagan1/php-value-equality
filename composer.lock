@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "3cf858aa05af1ce89e886ccce11f6e4e6858fb89"
+                "reference": "0e0cbb22907b3c99b2f75577e4f26c289d233167"
             },
             "require": {
                 "php": "^8.5"
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "95ba76608b98a31f3cc9b18ac49fa8591f034da5"
+                "reference": "16b89fe54d56db326f38983767ac5b03edfcb4bf"
             },
             "require": {
                 "php": "^8.5"
@@ -582,11 +582,12 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "2229f155c0905b113a3b23cacddb3911565c3cbd"
+                "reference": "f3adc993429c45867cd40e83aa46cecc493cdbec"
             },
             "require": {
                 "ianflanagan1/phpstan-no-array-casts-of-objects": "dev-main",
                 "ianflanagan1/phpstan-no-assert-calls": "dev-main",
+                "ianflanagan1/phpstan-no-boolean-parameters-or-properties": "dev-main",
                 "ianflanagan1/phpstan-no-callable-type": "dev-main",
                 "ianflanagan1/phpstan-no-calls-through-a-name-held-in-a-variable": "dev-main",
                 "ianflanagan1/phpstan-no-computed-includes": "dev-main",
@@ -596,6 +597,7 @@
                 "ianflanagan1/phpstan-no-empty-branches": "dev-main",
                 "ianflanagan1/phpstan-no-extends-except-php-exceptions-and-listed-parents": "dev-main",
                 "ianflanagan1/phpstan-no-false-in-union-types": "dev-main",
+                "ianflanagan1/phpstan-no-functions-over-a-complexity-limit": "dev-main",
                 "ianflanagan1/phpstan-no-getters": "dev-main",
                 "ianflanagan1/phpstan-no-implicitly-called-methods": "dev-main",
                 "ianflanagan1/phpstan-no-malformed-value-classes": "dev-main",
@@ -607,6 +609,7 @@
                 "ianflanagan1/phpstan-no-static-methods-taking-their-own-class": "dev-main",
                 "ianflanagan1/phpstan-no-static-state-outside-listed-paths": "dev-main",
                 "ianflanagan1/phpstan-no-traits": "dev-main",
+                "ianflanagan1/phpstan-no-tuples": "dev-main",
                 "ianflanagan1/phpstan-only-checked-phpdoc-tags": "dev-main",
                 "ianflanagan1/phpstan-only-promoted-parameters-in-constructors": "dev-main",
                 "ianflanagan1/rector-add-override-attributes": "dev-main",
@@ -702,7 +705,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-assert-calls",
-                "reference": "4e91fa79b1d608c2b3bf47fdb293ce0d5eb1fbfd"
+                "reference": "df685d972c023b4281f58d7d15a103bdcd0bf1e2"
             },
             "require": {
                 "php": "^8.3",
@@ -744,6 +747,65 @@
             "description": "PHPStan rule reporting every assert() call, which claims a condition PHPStan has not proved",
             "keywords": [
                 "assert",
+                "phpstan",
+                "phpstan-extension",
+                "phpstan-rule",
+                "static analysis"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "ianflanagan1/phpstan-no-boolean-parameters-or-properties",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/phpstan-rules/no-boolean-parameters-or-properties",
+                "reference": "d6d5c3af62aea43e8c135717b1cfa89a7b40eaf9"
+            },
+            "require": {
+                "php": "^8.3",
+                "phpstan/phpstan": "^2.4"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "laravel/pint": "^1.32",
+                "nikic/php-parser": "^5.6",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "phpstan-extension",
+            "extra": {
+                "phpstan": {
+                    "includes": [
+                        "rules.neon"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanRules\\NoBooleanParametersOrProperties\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanRules\\NoBooleanParametersOrProperties\\Tests\\": "tests/"
+                },
+                "classmap": [
+                    "tests/data/"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "PHPStan rule reporting a boolean parameter or property, whose true and false say nothing where they are written",
+            "keywords": [
+                "booleans",
                 "phpstan",
                 "phpstan-extension",
                 "phpstan-rule",
@@ -816,7 +878,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/no-calls-through-a-name-held-in-a-variable",
-                "reference": "f682633da0df108607f6bd2c9741f59a359a88d0"
+                "reference": "5d5b51911f2ef04565cc4039518eecdbda6f01b8"
             },
             "require": {
                 "php": "^8.3",
@@ -1275,6 +1337,65 @@
                 "phpstan-extension",
                 "phpstan-rule",
                 "return types",
+                "static analysis"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "ianflanagan1/phpstan-no-functions-over-a-complexity-limit",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/phpstan-rules/no-functions-over-a-complexity-limit",
+                "reference": "ff9e9bd12b6a8fe2866d9a23995f4d19827660a1"
+            },
+            "require": {
+                "php": "^8.3",
+                "phpstan/phpstan": "^2.4"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "laravel/pint": "^1.32",
+                "nikic/php-parser": "^5.6",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "phpstan-extension",
+            "extra": {
+                "phpstan": {
+                    "includes": [
+                        "rules.neon"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanRules\\NoFunctionsOverAComplexityLimit\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanRules\\NoFunctionsOverAComplexityLimit\\Tests\\": "tests/"
+                },
+                "classmap": [
+                    "tests/data/"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "PHPStan rule reporting a function whose cognitive complexity is over a limit",
+            "keywords": [
+                "cognitive complexity",
+                "phpstan",
+                "phpstan-extension",
+                "phpstan-rule",
                 "static analysis"
             ],
             "transport-options": {
@@ -1931,12 +2052,71 @@
             }
         },
         {
+            "name": "ianflanagan1/phpstan-no-tuples",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/phpstan-rules/no-tuples",
+                "reference": "b22abb7433bc13b3f681c69990a71db80ac0d062"
+            },
+            "require": {
+                "php": "^8.3",
+                "phpstan/phpstan": "^2.4"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "laravel/pint": "^1.32",
+                "nikic/php-parser": "^5.6",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "phpstan-extension",
+            "extra": {
+                "phpstan": {
+                    "includes": [
+                        "rules.neon"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanRules\\NoTuples\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanRules\\NoTuples\\Tests\\": "tests/"
+                },
+                "classmap": [
+                    "tests/data/"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "PHPStan rule reporting an array whose values are told apart only by their position",
+            "keywords": [
+                "phpstan",
+                "phpstan-extension",
+                "phpstan-rule",
+                "static analysis",
+                "tuples"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
             "name": "ianflanagan1/phpstan-only-checked-phpdoc-tags",
             "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/phpstan-rules/only-checked-phpdoc-tags",
-                "reference": "4ff557f128fefb6c28333f3ac7c0a7d2c8aa2f69"
+                "reference": "4060d0a3949e89522e73ac6d7139ad0cc8998720"
             },
             "require": {
                 "php": "^8.3",
@@ -2052,7 +2232,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/rector-rules/add-override-attributes",
-                "reference": "8e3f303b994ce62b1f8bfa8cb0c1c98081e4c17b"
+                "reference": "6a25d1172f04c5de9f36441cce525c93c7d109a1"
             },
             "require": {
                 "php": "^8.3",
