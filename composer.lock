@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "cbd1bea5cd43ccbbe9113c877f34e190c9ec262e"
+                "reference": "3cf858aa05af1ce89e886ccce11f6e4e6858fb89"
             },
             "require": {
                 "php": "^8.5"
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "0c24668e74c06ea8aa7cbdff463ce9e3e9a01656"
+                "reference": "95ba76608b98a31f3cc9b18ac49fa8591f034da5"
             },
             "require": {
                 "php": "^8.5"
@@ -582,10 +582,11 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "2ccd6847190b31121f141308a259be7af78cacc8"
+                "reference": "2229f155c0905b113a3b23cacddb3911565c3cbd"
             },
             "require": {
                 "ianflanagan1/phpstan-no-array-casts-of-objects": "dev-main",
+                "ianflanagan1/phpstan-no-assert-calls": "dev-main",
                 "ianflanagan1/phpstan-no-callable-type": "dev-main",
                 "ianflanagan1/phpstan-no-calls-through-a-name-held-in-a-variable": "dev-main",
                 "ianflanagan1/phpstan-no-computed-includes": "dev-main",
@@ -690,6 +691,63 @@
                 "phpstan-rule",
                 "static analysis",
                 "visibility"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "ianflanagan1/phpstan-no-assert-calls",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/phpstan-rules/no-assert-calls",
+                "reference": "4e91fa79b1d608c2b3bf47fdb293ce0d5eb1fbfd"
+            },
+            "require": {
+                "php": "^8.3",
+                "phpstan/phpstan": "^2.1"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.32",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "phpstan-extension",
+            "extra": {
+                "phpstan": {
+                    "includes": [
+                        "rules.neon"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanRules\\NoAssertCalls\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanRules\\NoAssertCalls\\Tests\\": "tests/"
+                },
+                "classmap": [
+                    "tests/data/"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "PHPStan rule reporting every assert() call, which claims a condition PHPStan has not proved",
+            "keywords": [
+                "assert",
+                "phpstan",
+                "phpstan-extension",
+                "phpstan-rule",
+                "static analysis"
             ],
             "transport-options": {
                 "relative": false
