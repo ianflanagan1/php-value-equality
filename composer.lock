@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "c2ed1bf319bcc57bad9b9f424e86397042310744"
+                "reference": "cbd1bea5cd43ccbbe9113c877f34e190c9ec262e"
             },
             "require": {
                 "php": "^8.5"
@@ -1378,11 +1378,11 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/rector-rules/remove-no-discard-attributes",
-                "reference": "db53ee8091d7cb19a30cbcb25a2792894e342b9f"
+                "reference": "3746e28923473e8959401144cc45718e847d4d5d"
             },
             "require": {
                 "php": "^8.3",
-                "rector/rector": "^2.8"
+                "rector/rector": "^2.9"
             },
             "require-dev": {
                 "infection/infection": "^0.35",
