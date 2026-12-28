@@ -29,6 +29,14 @@
         },
         {
             "type": "path",
+            "url": "$HOME/projects/php/phpstan-exemptions"
+        },
+        {
+            "type": "path",
+            "url": "$HOME/projects/php/phpstan-name-bans"
+        },
+        {
+            "type": "path",
             "url": "$HOME/projects/php/phpstan-rules/*"
         },
         {
