@@ -91,12 +91,12 @@ final class EqualityAssertionTest extends TestCase
 
     public function test_two_instances_whose_fields_hold_the_same_number_as_different_types_fail(): void
     {
-        $diff = $this->diffOf(Reference::of(number: 1, confirmed: null), Reference::of(number: '1', confirmed: false));
+        $diff = $this->diffOf(Reference::of(number: 1, quantity: 1), Reference::of(number: '1', quantity: 1.0));
 
         $this->assertStringContainsString("-    'number' => 1,\n", $diff);
         $this->assertStringContainsString("+    'number' => '1',\n", $diff);
-        $this->assertStringContainsString("-    'confirmed' => null,\n", $diff);
-        $this->assertStringContainsString("+    'confirmed' => false,\n", $diff);
+        $this->assertStringContainsString("-    'quantity' => 1,\n", $diff);
+        $this->assertStringContainsString("+    'quantity' => 1.0,\n", $diff);
     }
 
     public function test_two_lists_with_the_same_elements_in_another_order_fail(): void

@@ -13,7 +13,7 @@ use IanFlanagan\PhpValueEquality\Equality;
 use IanFlanagan\PhpValueEquality\Key;
 use IanFlanagan\PhpValueEquality\KeyError;
 use IanFlanagan\PhpValueEquality\Testing\EqualityAssertion;
-use IanFlanagan\PhpValueEquality\Tests\Fixtures\Appointment;
+use IanFlanagan\PhpValueEquality\Tests\Fixtures\Box;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\Circle;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\Currency;
 use IanFlanagan\PhpValueEquality\Tests\Fixtures\Drawing;
@@ -144,8 +144,8 @@ final class KeyTest extends TestCase
 
     public function test_it_agrees_that_two_instances_whose_fields_hold_the_same_number_as_different_types_differ(): void
     {
-        $this->assertTwoKeys(Reference::of(number: 1, confirmed: true), Reference::of(number: '1', confirmed: true));
-        $this->assertTwoKeys(Reference::of(number: 1, confirmed: null), Reference::of(number: 1, confirmed: false));
+        $this->assertTwoKeys(Reference::of(number: 1, quantity: 1), Reference::of(number: '1', quantity: 1));
+        $this->assertTwoKeys(Reference::of(number: 1, quantity: 1), Reference::of(number: 1, quantity: 1.0));
     }
 
     public function test_it_agrees_that_two_instances_holding_equal_value_objects_are_equal(): void
@@ -326,8 +326,8 @@ final class KeyTest extends TestCase
     {
         $date = new DateTimeImmutable('2026-01-01');
 
-        EqualityAssertion::assertEqual(Failure::of(KeyError::NotAValue), Key::of(Appointment::at($date)));
-        EqualityAssertion::assertEqual(Failure::of(KeyError::NotAValue), Key::of([Appointment::at($date)]));
+        EqualityAssertion::assertEqual(Failure::of(KeyError::NotAValue), Key::of(Box::of($date)));
+        EqualityAssertion::assertEqual(Failure::of(KeyError::NotAValue), Key::of([Box::of($date)]));
     }
 
     public function test_a_function_has_no_key(): void
