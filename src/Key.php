@@ -65,43 +65,29 @@ final readonly class Key
      */
     private static function keyOf(mixed $value): Success|Failure
     {
-        if ($value === null) {
-            return Success::of('n');
-        }
+        return match (true) {
+            $value === null => Success::of('n'),
+            is_bool($value) => Success::of($value ? 'b1' : 'b0'),
+            is_int($value) => Success::of(self::ofInteger($value)),
+            is_float($value) => self::ofFloat($value),
+            is_string($value) => Success::of(self::ofString($value)),
+            is_array($value) => self::ofArray($value),
+            $value instanceof UnitEnum => Success::of('e' . self::ofString($value::class) . self::ofString($value->name)),
+            $value instanceof Value => self::ofValue($value),
+            default => Failure::of(KeyError::NotAValue),
+        };
+    }
 
-        if (is_bool($value)) {
-            return Success::of($value ? 'b1' : 'b0');
-        }
+    /**
+     * @return Success<string>|Failure<KeyError>
+     */
+    private static function ofValue(Value $value): Success|Failure
+    {
+        $properties = self::ofArray(get_object_vars($value));
 
-        if (is_int($value)) {
-            return Success::of(self::ofInteger($value));
-        }
-
-        if (is_float($value)) {
-            return self::ofFloat($value);
-        }
-
-        if (is_string($value)) {
-            return Success::of(self::ofString($value));
-        }
-
-        if (is_array($value)) {
-            return self::ofArray($value);
-        }
-
-        if ($value instanceof UnitEnum) {
-            return Success::of('e' . self::ofString($value::class) . self::ofString($value->name));
-        }
-
-        if ($value instanceof Value) {
-            $properties = self::ofArray(get_object_vars($value));
-
-            return $properties instanceof Success
-                ? Success::of('o' . self::ofString($value::class) . $properties->value)
-                : $properties;
-        }
-
-        return Failure::of(KeyError::NotAValue);
+        return $properties instanceof Success
+            ? Success::of('o' . self::ofString($value::class) . $properties->value)
+            : $properties;
     }
 
     private static function ofInteger(int $value): string
