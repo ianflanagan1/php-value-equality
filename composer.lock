@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "8e5dc3329bfb3bb188ce229c4efd8cf5758bb7f4"
+                "reference": "09198a329ddf22a7bbec882d4d3ea8b31dd65149"
             },
             "require": {
                 "php": "^8.5"
@@ -45,7 +45,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "1d36ffb132f0d2bf75405b5fd82536d0eb43224f"
+                "reference": "5d8554c8418cd5e394888686cbef99b441c11863"
             },
             "require": {
                 "php": "^8.5"
@@ -984,7 +984,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "f706f3b3736cad1b0be87a05c2e1fb5b621f5fa2"
+                "reference": "024d6368b3f3189c733f9a618345860b1735324e"
             },
             "require": {
                 "friendsofphp/php-cs-fixer": "3.95.33",
@@ -1042,6 +1042,7 @@
                 "ianflanagan1/phpstan-no-web-request-access": "^0.1",
                 "ianflanagan1/phpstan-no-writable-properties": "dev-main",
                 "ianflanagan1/phpstan-only-promoted-parameters-in-constructors": "^0.1",
+                "ianflanagan1/phpstan-verified-built-in-result-types": "dev-main",
                 "ianflanagan1/rector-add-override-attributes": "dev-main",
                 "ianflanagan1/rector-make-arguments-all-named-or-all-positional-in-parameter-order": "dev-main",
                 "ianflanagan1/rector-make-non-abstract-classes-final": "dev-main",
@@ -4486,6 +4487,65 @@
                 "phpstan-extension",
                 "phpstan-rule",
                 "static analysis"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "ianflanagan1/phpstan-verified-built-in-result-types",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/ian/projects/php/phpstan-rules/verified-built-in-result-types",
+                "reference": "a40bb662668f705bcf92656996ca5ec9422ca1f2"
+            },
+            "require": {
+                "php": "^8.5",
+                "phpstan/phpstan": "^2.4"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "infection/infection": "^0.35",
+                "nikic/php-parser": "^5.6",
+                "phpunit/phpunit": "^12.5",
+                "symfony/yaml": "^7.4 || ^8.0"
+            },
+            "type": "phpstan-extension",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "0.1.x-dev"
+                },
+                "phpstan": {
+                    "includes": [
+                        "extension.neon"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanVerifiedBuiltInResultTypes\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "IanFlanagan\\PhpstanVerifiedBuiltInResultTypes\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ian Flanagan"
+                }
+            ],
+            "description": "A PHPStan extension giving calls of PHP's own functions the result types that were verified against PHP itself",
+            "keywords": [
+                "phpstan",
+                "phpstan-extension",
+                "static analysis",
+                "types"
             ],
             "transport-options": {
                 "relative": false
