@@ -44,10 +44,6 @@
             "url": "$HOME/projects/php/phpstan-rules/*"
         },
         {
-            "type": "vcs",
-            "url": "https://github.com/ianflanagan1/name-all-arguments"
-        },
-        {
             "type": "path",
             "url": "$HOME/projects/php/rector-rules/*"
         },

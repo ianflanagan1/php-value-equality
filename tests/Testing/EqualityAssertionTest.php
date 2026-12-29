@@ -22,19 +22,19 @@ final class EqualityAssertionTest extends TestCase
     public function test_two_instances_with_the_same_values_pass(): void
     {
         EqualityAssertion::assertEqual(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 500, currency: Currency::Eur),
+            expected: Money::of(minorUnits: 500, currency: Currency::Eur),
+            actual: Money::of(minorUnits: 500, currency: Currency::Eur),
         );
     }
 
     public function test_two_maps_with_their_keys_in_another_order_pass(): void
     {
         EqualityAssertion::assertEqual(
-            ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+            expected: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                 minorUnits: 120,
                 currency: Currency::Eur,
             )],
-            ['south' => Money::of(minorUnits: 120, currency: Currency::Eur), 'north' => Money::of(
+            actual: ['south' => Money::of(minorUnits: 120, currency: Currency::Eur), 'north' => Money::of(
                 minorUnits: 500,
                 currency: Currency::Eur,
             )],
@@ -44,21 +44,21 @@ final class EqualityAssertionTest extends TestCase
     public function test_two_instances_holding_equal_lists_and_maps_of_value_objects_pass(): void
     {
         EqualityAssertion::assertEqual(
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            expected: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
             ),
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            actual: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
             ),
         );
     }
@@ -68,8 +68,8 @@ final class EqualityAssertionTest extends TestCase
         $before = Assert::getCount();
 
         EqualityAssertion::assertEqual(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 500, currency: Currency::Eur),
+            expected: Money::of(minorUnits: 500, currency: Currency::Eur),
+            actual: Money::of(minorUnits: 500, currency: Currency::Eur),
         );
 
         $this->assertSame($before + 1, Assert::getCount());
@@ -78,8 +78,8 @@ final class EqualityAssertionTest extends TestCase
     public function test_two_classes_with_the_same_fields_fail_with_both_classes_in_the_diff(): void
     {
         $diff = $this->diffOf(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Price::of(minorUnits: 500, currency: Currency::Eur),
+            expected: Money::of(minorUnits: 500, currency: Currency::Eur),
+            actual: Price::of(minorUnits: 500, currency: Currency::Eur),
         );
 
         $this->assertStringContainsString('-'.Money::class.' Object', $diff);
@@ -121,8 +121,8 @@ final class EqualityAssertionTest extends TestCase
     public function test_two_instances_whose_fields_hold_the_same_number_as_different_types_fail(): void
     {
         $diff = $this->diffOf(
-            Reference::of(number: 1, quantity: 1),
-            Reference::of(number: '1', quantity: 1.0),
+            expected: Reference::of(number: 1, quantity: 1),
+            actual: Reference::of(number: '1', quantity: 1.0),
         );
 
         $this->assertStringContainsString("-    'number' => 1,\n", $diff);
@@ -134,8 +134,8 @@ final class EqualityAssertionTest extends TestCase
     public function test_two_lists_with_the_same_elements_in_another_order_fail(): void
     {
         $diff = $this->diffOf(
-            ['new', 'sale'],
-            ['sale', 'new'],
+            expected: ['new', 'sale'],
+            actual: ['sale', 'new'],
         );
 
         $this->assertStringContainsString("-    0 => 'new',\n", $diff);
@@ -145,8 +145,8 @@ final class EqualityAssertionTest extends TestCase
     public function test_two_instances_that_differ_in_one_field_fail_with_that_field_in_the_diff(): void
     {
         $diff = $this->diffOf(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 501, currency: Currency::Eur),
+            expected: Money::of(minorUnits: 500, currency: Currency::Eur),
+            actual: Money::of(minorUnits: 501, currency: Currency::Eur),
         );
 
         $this->assertStringContainsString("-    'minorUnits' => 500,\n", $diff);
@@ -156,8 +156,8 @@ final class EqualityAssertionTest extends TestCase
     public function test_a_failure_says_the_two_values_are_not_equal(): void
     {
         $failure = $this->failureOf(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 501, currency: Currency::Eur),
+            expected: Money::of(minorUnits: 500, currency: Currency::Eur),
+            actual: Money::of(minorUnits: 501, currency: Currency::Eur),
         );
 
         $this->assertSame('Failed asserting that two values are equal.', $failure->getMessage());
@@ -166,8 +166,8 @@ final class EqualityAssertionTest extends TestCase
     public function test_a_failure_carries_the_expected_and_the_actual_value(): void
     {
         $comparison = $this->failureOf(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 501, currency: Currency::Eur),
+            expected: Money::of(minorUnits: 500, currency: Currency::Eur),
+            actual: Money::of(minorUnits: 501, currency: Currency::Eur),
         )->getComparisonFailure();
 
         $expected = $comparison?->getExpected();
@@ -176,12 +176,12 @@ final class EqualityAssertionTest extends TestCase
         $this->assertInstanceOf(Money::class, $expected);
         $this->assertInstanceOf(Money::class, $actual);
         EqualityAssertion::assertEqual(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            $expected,
+            expected: Money::of(minorUnits: 500, currency: Currency::Eur),
+            actual: $expected,
         );
         EqualityAssertion::assertEqual(
-            Money::of(minorUnits: 501, currency: Currency::Eur),
-            $actual,
+            expected: Money::of(minorUnits: 501, currency: Currency::Eur),
+            actual: $actual,
         );
     }
 

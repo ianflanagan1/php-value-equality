@@ -98,8 +98,8 @@ final class KeyTest extends TestCase
         EqualityAssertion::assertEqual(Failure::of(KeyError::NotANumber), Key::of(NAN));
         EqualityAssertion::assertEqual(Failure::of(KeyError::NotANumber), Key::of([NAN]));
         EqualityAssertion::assertEqual(
-            Failure::of(KeyError::NotANumber),
-            Key::of(['reading' => [1.5, NAN]]),
+            expected: Failure::of(KeyError::NotANumber),
+            actual: Key::of(['reading' => [1.5, NAN]]),
         );
         EqualityAssertion::assertEqual(Failure::of(KeyError::NotANumber), Key::of(Reading::of(NAN)));
         EqualityAssertion::assertEqual(Failure::of(KeyError::NotANumber), Key::of([Reading::of(NAN)]));
@@ -125,28 +125,28 @@ final class KeyTest extends TestCase
     public function test_it_agrees_that_two_instances_of_one_class_with_equal_fields_are_equal(): void
     {
         $this->assertOneKey(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 500, currency: Currency::Eur),
+            a: Money::of(minorUnits: 500, currency: Currency::Eur),
+            b: Money::of(minorUnits: 500, currency: Currency::Eur),
         );
     }
 
     public function test_it_agrees_that_two_instances_that_differ_in_one_field_differ(): void
     {
         $this->assertTwoKeys(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 501, currency: Currency::Eur),
+            a: Money::of(minorUnits: 500, currency: Currency::Eur),
+            b: Money::of(minorUnits: 501, currency: Currency::Eur),
         );
         $this->assertTwoKeys(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 500, currency: Currency::Usd),
+            a: Money::of(minorUnits: 500, currency: Currency::Eur),
+            b: Money::of(minorUnits: 500, currency: Currency::Usd),
         );
     }
 
     public function test_it_agrees_that_two_classes_with_the_same_fields_differ(): void
     {
         $this->assertTwoKeys(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Price::of(minorUnits: 500, currency: Currency::Eur),
+            a: Money::of(minorUnits: 500, currency: Currency::Eur),
+            b: Price::of(minorUnits: 500, currency: Currency::Eur),
         );
     }
 
@@ -155,35 +155,35 @@ final class KeyTest extends TestCase
         $price = Money::of(minorUnits: 500, currency: Currency::Eur);
 
         $this->assertTwoKeys(
-            LineItem::of(sku: '1e3', price: $price, tags: []),
-            LineItem::of(sku: '1000', price: $price, tags: []),
+            a: LineItem::of(sku: '1e3', price: $price, tags: []),
+            b: LineItem::of(sku: '1000', price: $price, tags: []),
         );
     }
 
     public function test_it_agrees_that_two_instances_whose_fields_hold_the_same_number_as_different_types_differ(): void
     {
         $this->assertTwoKeys(
-            Reference::of(number: 1, quantity: 1),
-            Reference::of(number: '1', quantity: 1),
+            a: Reference::of(number: 1, quantity: 1),
+            b: Reference::of(number: '1', quantity: 1),
         );
         $this->assertTwoKeys(
-            Reference::of(number: 1, quantity: 1),
-            Reference::of(number: 1, quantity: 1.0),
+            a: Reference::of(number: 1, quantity: 1),
+            b: Reference::of(number: 1, quantity: 1.0),
         );
     }
 
     public function test_it_agrees_that_two_instances_holding_equal_value_objects_are_equal(): void
     {
         $this->assertOneKey(
-            LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Eur),
-                ['new', 'sale'],
+            a: LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                tags: ['new', 'sale'],
             ),
-            LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Eur),
-                ['new', 'sale'],
+            b: LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                tags: ['new', 'sale'],
             ),
         );
     }
@@ -191,15 +191,15 @@ final class KeyTest extends TestCase
     public function test_it_agrees_that_two_instances_holding_value_objects_that_differ_differ(): void
     {
         $this->assertTwoKeys(
-            LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Eur),
-                ['new', 'sale'],
+            a: LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                tags: ['new', 'sale'],
             ),
-            LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Usd),
-                ['new', 'sale'],
+            b: LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Usd),
+                tags: ['new', 'sale'],
             ),
         );
     }
@@ -209,15 +209,15 @@ final class KeyTest extends TestCase
         $price = Money::of(minorUnits: 500, currency: Currency::Eur);
 
         $this->assertTwoKeys(
-            LineItem::of(
-                'A1',
-                $price,
-                ['new', 'sale'],
+            a: LineItem::of(
+                sku: 'A1',
+                price: $price,
+                tags: ['new', 'sale'],
             ),
-            LineItem::of(
-                'A1',
-                $price,
-                ['sale', 'new'],
+            b: LineItem::of(
+                sku: 'A1',
+                price: $price,
+                tags: ['sale', 'new'],
             ),
         );
     }
@@ -227,12 +227,12 @@ final class KeyTest extends TestCase
         $money = Money::of(minorUnits: 500, currency: Currency::Eur);
 
         $this->assertTwoKeys(
-            $money,
-            ['minorUnits' => 500, 'currency' => Currency::Eur],
+            a: $money,
+            b: ['minorUnits' => 500, 'currency' => Currency::Eur],
         );
         $this->assertTwoKeys(
-            ['minorUnits' => 500, 'currency' => Currency::Eur],
-            $money,
+            a: ['minorUnits' => 500, 'currency' => Currency::Eur],
+            b: $money,
         );
         $this->assertTwoKeys(a: $money, b: null);
         $this->assertTwoKeys(a: 500, b: $money);
@@ -240,27 +240,27 @@ final class KeyTest extends TestCase
 
     public function test_it_agrees_that_two_values_of_one_variant_of_a_sealed_union_with_equal_fields_are_equal(): void
     {
-        $this->assertOneKey(Circle::of(size: 3), Circle::of(size: 3));
-        $this->assertOneKey(Drawing::of(Square::of(size: 3)), Drawing::of(Square::of(size: 3)));
+        $this->assertOneKey(Circle::of(3), Circle::of(3));
+        $this->assertOneKey(Drawing::of(Square::of(3)), Drawing::of(Square::of(3)));
     }
 
     public function test_it_agrees_that_two_values_of_one_variant_that_differ_in_a_field_differ(): void
     {
-        $this->assertTwoKeys(Circle::of(size: 3), Circle::of(size: 4));
-        $this->assertTwoKeys(Drawing::of(Square::of(size: 3)), Drawing::of(Square::of(size: 4)));
+        $this->assertTwoKeys(Circle::of(3), Circle::of(4));
+        $this->assertTwoKeys(Drawing::of(Square::of(3)), Drawing::of(Square::of(4)));
     }
 
     public function test_it_agrees_that_two_variants_of_a_sealed_union_with_the_same_fields_differ(): void
     {
-        $this->assertTwoKeys(Circle::of(size: 3), Square::of(size: 3));
-        $this->assertTwoKeys(Drawing::of(Circle::of(size: 3)), Drawing::of(Square::of(size: 3)));
+        $this->assertTwoKeys(Circle::of(3), Square::of(3));
+        $this->assertTwoKeys(Drawing::of(Circle::of(3)), Drawing::of(Square::of(3)));
     }
 
     public function test_it_agrees_that_two_lists_with_equal_elements_in_the_same_order_are_equal(): void
     {
         $this->assertOneKey(
-            [1, 'two', 3.0],
-            [1, 'two', 3.0],
+            a: [1, 'two', 3.0],
+            b: [1, 'two', 3.0],
         );
         $this->assertOneKey(a: [], b: []);
     }
@@ -268,36 +268,36 @@ final class KeyTest extends TestCase
     public function test_it_agrees_that_two_lists_with_the_same_elements_in_another_order_differ(): void
     {
         $this->assertTwoKeys(
-            ['new', 'sale'],
-            ['sale', 'new'],
+            a: ['new', 'sale'],
+            b: ['sale', 'new'],
         );
     }
 
     public function test_it_agrees_that_two_lists_of_different_lengths_differ(): void
     {
         $this->assertTwoKeys(
-            ['new'],
-            ['new', 'sale'],
+            a: ['new'],
+            b: ['new', 'sale'],
         );
         $this->assertTwoKeys(
-            ['new', 'sale'],
-            ['new'],
+            a: ['new', 'sale'],
+            b: ['new'],
         );
     }
 
     public function test_it_agrees_that_two_lists_of_equal_value_objects_are_equal(): void
     {
         $this->assertOneKey(
-            [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
-            [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
+            a: [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
+            b: [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
         );
     }
 
     public function test_it_agrees_that_two_lists_of_value_objects_that_differ_in_one_element_differ(): void
     {
         $this->assertTwoKeys(
-            [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
-            [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 121, currency: Currency::Usd)],
+            a: [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
+            b: [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 121, currency: Currency::Usd)],
         );
     }
 
@@ -311,11 +311,11 @@ final class KeyTest extends TestCase
     public function test_it_agrees_that_two_maps_with_the_same_keys_and_equal_values_are_equal(): void
     {
         $this->assertOneKey(
-            ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+            a: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                 minorUnits: 120,
                 currency: Currency::Eur,
             )],
-            ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+            b: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                 minorUnits: 120,
                 currency: Currency::Eur,
             )],
@@ -325,15 +325,15 @@ final class KeyTest extends TestCase
     public function test_it_agrees_that_two_maps_with_their_keys_in_another_order_are_equal(): void
     {
         $this->assertOneKey(
-            ['x' => 1, 'y' => 2],
-            ['y' => 2, 'x' => 1],
+            a: ['x' => 1, 'y' => 2],
+            b: ['y' => 2, 'x' => 1],
         );
         $this->assertOneKey(
-            ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+            a: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                 minorUnits: 120,
                 currency: Currency::Eur,
             )],
-            ['south' => Money::of(minorUnits: 120, currency: Currency::Eur), 'north' => Money::of(
+            b: ['south' => Money::of(minorUnits: 120, currency: Currency::Eur), 'north' => Money::of(
                 minorUnits: 500,
                 currency: Currency::Eur,
             )],
@@ -343,28 +343,28 @@ final class KeyTest extends TestCase
     public function test_it_agrees_that_two_maps_that_differ_in_one_value_differ(): void
     {
         $this->assertTwoKeys(
-            ['x' => 1, 'y' => 2],
-            ['x' => 1, 'y' => 3],
+            a: ['x' => 1, 'y' => 2],
+            b: ['x' => 1, 'y' => 3],
         );
     }
 
     public function test_it_agrees_that_two_maps_that_differ_in_one_key_differ(): void
     {
         $this->assertTwoKeys(
-            ['x' => 1, 'y' => 2],
-            ['x' => 1, 'z' => 2],
+            a: ['x' => 1, 'y' => 2],
+            b: ['x' => 1, 'z' => 2],
         );
     }
 
     public function test_it_agrees_that_a_map_differs_from_one_with_a_key_more(): void
     {
         $this->assertTwoKeys(
-            ['x' => 1],
-            ['x' => 1, 'y' => 2],
+            a: ['x' => 1],
+            b: ['x' => 1, 'y' => 2],
         );
         $this->assertTwoKeys(
-            ['x' => 1, 'y' => 2],
-            ['x' => 1],
+            a: ['x' => 1, 'y' => 2],
+            b: ['x' => 1],
         );
     }
 
@@ -372,32 +372,32 @@ final class KeyTest extends TestCase
     {
         $this->assertTwoKeys(['x' => null], ['y' => null]);
         $this->assertTwoKeys(
-            ['x' => 1, 'y' => null],
-            ['x' => 1, 'z' => 2],
+            a: ['x' => 1, 'y' => null],
+            b: ['x' => 1, 'z' => 2],
         );
     }
 
     public function test_it_agrees_that_two_instances_holding_equal_lists_and_maps_of_value_objects_are_equal(): void
     {
         $this->assertOneKey(
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            a: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                     minorUnits: 0,
                     currency: Currency::Eur,
                 )],
             ),
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            b: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['south' => Money::of(minorUnits: 0, currency: Currency::Eur), 'north' => Money::of(
+                totalsByRegion: ['south' => Money::of(minorUnits: 0, currency: Currency::Eur), 'north' => Money::of(
                     minorUnits: 500,
                     currency: Currency::Eur,
                 )],
@@ -408,39 +408,39 @@ final class KeyTest extends TestCase
     public function test_it_agrees_that_two_instances_that_differ_in_one_value_object_deep_inside_differ(): void
     {
         $this->assertTwoKeys(
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            a: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
             ),
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Usd),
-                    ['new'],
+            b: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Usd),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
             ),
         );
         $this->assertTwoKeys(
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            a: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
             ),
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            b: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 499, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 499, currency: Currency::Eur)],
             ),
         );
     }
@@ -448,12 +448,12 @@ final class KeyTest extends TestCase
     public function test_it_agrees_that_two_lists_of_maps_of_lists_are_compared_all_the_way_down(): void
     {
         $this->assertOneKey(
-            [['tags' => ['new', 'sale']]],
-            [['tags' => ['new', 'sale']]],
+            a: [['tags' => ['new', 'sale']]],
+            b: [['tags' => ['new', 'sale']]],
         );
         $this->assertTwoKeys(
-            [['tags' => ['new', 'sale']]],
-            [['tags' => ['new', 'sold']]],
+            a: [['tags' => ['new', 'sale']]],
+            b: [['tags' => ['new', 'sold']]],
         );
     }
 
@@ -467,8 +467,8 @@ final class KeyTest extends TestCase
         EqualityAssertion::assertEqual(Failure::of(KeyError::NotAValue), Key::of([$date]));
         EqualityAssertion::assertEqual(Failure::of(KeyError::NotAValue), Key::of([new DateTimeImmutable('2027-06-30')]));
         EqualityAssertion::assertEqual(
-            Failure::of(KeyError::NotAValue),
-            Key::of(['at' => [1, $date]]),
+            expected: Failure::of(KeyError::NotAValue),
+            actual: Key::of(['at' => [1, $date]]),
         );
     }
 
@@ -490,64 +490,64 @@ final class KeyTest extends TestCase
 
     public function test_an_object_with_the_form_of_a_value_object_that_is_not_marked_as_one_has_no_key(): void
     {
-        EqualityAssertion::assertEqual(Failure::of(KeyError::NotAValue), Key::of([Unmarked::of(size: 3)]));
+        EqualityAssertion::assertEqual(Failure::of(KeyError::NotAValue), Key::of([Unmarked::of(3)]));
     }
     // COUPLED:equality-pairs:END
 
     public function test_it_agrees_that_a_list_equals_a_map_with_its_positions_as_keys_in_another_order(): void
     {
         $this->assertOneKey(
-            ['a', 'b'],
-            [1 => 'b', 0 => 'a'],
+            a: ['a', 'b'],
+            b: [1 => 'b', 0 => 'a'],
         );
         $this->assertTwoKeys(
-            ['a', 'b'],
-            [1 => 'a', 0 => 'b'],
+            a: ['a', 'b'],
+            b: [1 => 'a', 0 => 'b'],
         );
         $this->assertTwoKeys(
-            ['a', 'b'],
-            [1 => 'a', 2 => 'b'],
+            a: ['a', 'b'],
+            b: [1 => 'a', 2 => 'b'],
         );
     }
 
     public function test_it_agrees_that_maps_with_integer_and_string_keys_are_equal_in_any_order(): void
     {
         $this->assertOneKey(
-            [10 => 'a', 2 => 'b', 'x' => 'c', '02' => 'd', -1 => 'e'],
-            ['02' => 'd', -1 => 'e', 'x' => 'c', 2 => 'b', 10 => 'a'],
+            a: [10 => 'a', 2 => 'b', 'x' => 'c', '02' => 'd', -1 => 'e'],
+            b: ['02' => 'd', -1 => 'e', 'x' => 'c', 2 => 'b', 10 => 'a'],
         );
         $this->assertTwoKeys(
-            [2 => 'b', 10 => 'a'],
-            [2 => 'a', 10 => 'b'],
+            a: [2 => 'b', 10 => 'a'],
+            b: [2 => 'a', 10 => 'b'],
         );
         $this->assertTwoKeys([2 => 'b'], ['02' => 'b']);
     }
 
     public function test_the_key_of_null_and_of_each_boolean_is_its_type_letter_and_its_value(): void
     {
-        $this->assertSame('n', $this->keyOf(value: null));
-        $this->assertSame('b1', $this->keyOf(value: true));
-        $this->assertSame('b0', $this->keyOf(value: false));
+        $this->assertSame('n', $this->keyOf(null));
+        $this->assertSame('b1', $this->keyOf(true));
+        $this->assertSame('b0', $this->keyOf(false));
     }
 
     public function test_the_key_of_an_integer_is_i_its_digits_and_a_semicolon(): void
     {
-        $this->assertSame('i500;', $this->keyOf(value: 500));
-        $this->assertSame('i-7;', $this->keyOf(value: -7));
+        $this->assertSame('i500;', $this->keyOf(500));
+        $this->assertSame('i-7;', $this->keyOf(-7));
     }
 
     public function test_the_key_of_a_float_is_f_and_its_eight_bytes_big_endian_in_hexadecimal_with_negative_zero_as_zero(): void
     {
-        $this->assertSame('f3ff8000000000000', $this->keyOf(value: 1.5));
-        $this->assertSame('f3ff0000000000000', $this->keyOf(value: 1.0));
-        $this->assertSame('f0000000000000000', $this->keyOf(value: 0.0));
-        $this->assertSame('f0000000000000000', $this->keyOf(value: -0.0));
+        $this->assertSame('f3ff8000000000000', $this->keyOf(1.5));
+        $this->assertSame('f3ff0000000000000', $this->keyOf(1.0));
+        $this->assertSame('f0000000000000000', $this->keyOf(0.0));
+        $this->assertSame('f0000000000000000', $this->keyOf(-0.0));
     }
 
     public function test_the_key_of_a_string_is_s_its_length_in_bytes_a_colon_and_its_bytes(): void
     {
         $this->assertSame('s4:sale', $this->keyOf('sale'));
-        $this->assertSame('s0:', $this->keyOf(value: ''));
+        $this->assertSame('s0:', $this->keyOf(''));
         $this->assertSame("s6:\u{7528}\u{6237}", $this->keyOf("\u{7528}\u{6237}"));
     }
 
@@ -567,7 +567,7 @@ final class KeyTest extends TestCase
 
     public function test_the_key_of_an_array_is_a_its_count_a_colon_and_each_key_with_the_key_of_its_value(): void
     {
-        $this->assertSame('a0:', $this->keyOf(value: []));
+        $this->assertSame('a0:', $this->keyOf([]));
         $this->assertSame(
             'a2:i0;s1:xi1;s1:y',
             $this->keyOf(['x', 'y']),
@@ -585,16 +585,16 @@ final class KeyTest extends TestCase
     public function test_the_same_value_built_twice_has_the_same_key(): void
     {
         $build = static fn (): Order => Order::of(
-            [LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Eur),
-                ['new'],
+            items: [LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                tags: ['new'],
             ), LineItem::of(
                 sku: 'B2',
                 price: Money::of(minorUnits: 120, currency: Currency::Usd),
                 tags: [],
             )],
-            ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+            totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
         );
 
         $this->assertSame($this->keyOf($build()), $this->keyOf($build()));
@@ -632,33 +632,33 @@ final class KeyTest extends TestCase
     public function test_values_whose_parts_run_together_to_the_same_text_have_different_keys(): void
     {
         $this->assertTwoKeys(
-            ['ab', 'c'],
-            ['a', 'bc'],
+            a: ['ab', 'c'],
+            b: ['a', 'bc'],
         );
         $this->assertTwoKeys(
-            ['a', 'b'],
-            ['ab'],
+            a: ['a', 'b'],
+            b: ['ab'],
         );
         $this->assertTwoKeys(
-            [['a'], 'b'],
-            [['a', 'b']],
+            a: [['a'], 'b'],
+            b: [['a', 'b']],
         );
         $this->assertTwoKeys(
-            [1, 23],
-            [12, 3],
+            a: [1, 23],
+            b: [12, 3],
         );
         $this->assertTwoKeys(['x' => 'y'], ['xy' => '']);
         $this->assertTwoKeys(
-            [[], []],
-            [[[]]],
+            a: [[], []],
+            b: [[[]]],
         );
         $this->assertTwoKeys(
-            LineItem::of(
-                'A',
-                Money::of(minorUnits: 1, currency: Currency::Eur),
-                ['B'],
+            a: LineItem::of(
+                sku: 'A',
+                price: Money::of(minorUnits: 1, currency: Currency::Eur),
+                tags: ['B'],
             ),
-            LineItem::of(
+            b: LineItem::of(
                 sku: 'AB',
                 price: Money::of(minorUnits: 1, currency: Currency::Eur),
                 tags: [],
@@ -668,11 +668,11 @@ final class KeyTest extends TestCase
 
     public function test_a_string_that_reads_as_the_key_of_another_value_has_a_different_key(): void
     {
-        $this->assertTwoKeys(a: $this->keyOf(value: 7), b: 7);
+        $this->assertTwoKeys(a: $this->keyOf(7), b: 7);
         $this->assertTwoKeys($this->keyOf(['new']), ['new']);
         $this->assertTwoKeys(
-            $this->keyOf(Money::of(minorUnits: 500, currency: Currency::Eur)),
-            Money::of(minorUnits: 500, currency: Currency::Eur),
+            a: $this->keyOf(Money::of(minorUnits: 500, currency: Currency::Eur)),
+            b: Money::of(minorUnits: 500, currency: Currency::Eur),
         );
     }
 

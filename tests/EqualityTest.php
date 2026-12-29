@@ -108,28 +108,28 @@ final class EqualityTest extends TestCase
     public function test_two_instances_of_one_class_with_equal_fields_are_equal(): void
     {
         $this->assertTrue(Equality::equal(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 500, currency: Currency::Eur),
+            a: Money::of(minorUnits: 500, currency: Currency::Eur),
+            b: Money::of(minorUnits: 500, currency: Currency::Eur),
         ));
     }
 
     public function test_two_instances_that_differ_in_one_field_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 501, currency: Currency::Eur),
+            a: Money::of(minorUnits: 500, currency: Currency::Eur),
+            b: Money::of(minorUnits: 501, currency: Currency::Eur),
         ));
         $this->assertFalse(Equality::equal(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Money::of(minorUnits: 500, currency: Currency::Usd),
+            a: Money::of(minorUnits: 500, currency: Currency::Eur),
+            b: Money::of(minorUnits: 500, currency: Currency::Usd),
         ));
     }
 
     public function test_two_classes_with_the_same_fields_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            Money::of(minorUnits: 500, currency: Currency::Eur),
-            Price::of(minorUnits: 500, currency: Currency::Eur),
+            a: Money::of(minorUnits: 500, currency: Currency::Eur),
+            b: Price::of(minorUnits: 500, currency: Currency::Eur),
         ));
     }
 
@@ -138,35 +138,35 @@ final class EqualityTest extends TestCase
         $price = Money::of(minorUnits: 500, currency: Currency::Eur);
 
         $this->assertFalse(Equality::equal(
-            LineItem::of(sku: '1e3', price: $price, tags: []),
-            LineItem::of(sku: '1000', price: $price, tags: []),
+            a: LineItem::of(sku: '1e3', price: $price, tags: []),
+            b: LineItem::of(sku: '1000', price: $price, tags: []),
         ));
     }
 
     public function test_two_instances_whose_fields_hold_the_same_number_as_different_types_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            Reference::of(number: 1, quantity: 1),
-            Reference::of(number: '1', quantity: 1),
+            a: Reference::of(number: 1, quantity: 1),
+            b: Reference::of(number: '1', quantity: 1),
         ));
         $this->assertFalse(Equality::equal(
-            Reference::of(number: 1, quantity: 1),
-            Reference::of(number: 1, quantity: 1.0),
+            a: Reference::of(number: 1, quantity: 1),
+            b: Reference::of(number: 1, quantity: 1.0),
         ));
     }
 
     public function test_two_instances_holding_equal_value_objects_are_equal(): void
     {
         $this->assertTrue(Equality::equal(
-            LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Eur),
-                ['new', 'sale'],
+            a: LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                tags: ['new', 'sale'],
             ),
-            LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Eur),
-                ['new', 'sale'],
+            b: LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                tags: ['new', 'sale'],
             ),
         ));
     }
@@ -174,15 +174,15 @@ final class EqualityTest extends TestCase
     public function test_two_instances_holding_value_objects_that_differ_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Eur),
-                ['new', 'sale'],
+            a: LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                tags: ['new', 'sale'],
             ),
-            LineItem::of(
-                'A1',
-                Money::of(minorUnits: 500, currency: Currency::Usd),
-                ['new', 'sale'],
+            b: LineItem::of(
+                sku: 'A1',
+                price: Money::of(minorUnits: 500, currency: Currency::Usd),
+                tags: ['new', 'sale'],
             ),
         ));
     }
@@ -192,15 +192,15 @@ final class EqualityTest extends TestCase
         $price = Money::of(minorUnits: 500, currency: Currency::Eur);
 
         $this->assertFalse(Equality::equal(
-            LineItem::of(
-                'A1',
-                $price,
-                ['new', 'sale'],
+            a: LineItem::of(
+                sku: 'A1',
+                price: $price,
+                tags: ['new', 'sale'],
             ),
-            LineItem::of(
-                'A1',
-                $price,
-                ['sale', 'new'],
+            b: LineItem::of(
+                sku: 'A1',
+                price: $price,
+                tags: ['sale', 'new'],
             ),
         ));
     }
@@ -210,12 +210,12 @@ final class EqualityTest extends TestCase
         $money = Money::of(minorUnits: 500, currency: Currency::Eur);
 
         $this->assertFalse(Equality::equal(
-            $money,
-            ['minorUnits' => 500, 'currency' => Currency::Eur],
+            a: $money,
+            b: ['minorUnits' => 500, 'currency' => Currency::Eur],
         ));
         $this->assertFalse(Equality::equal(
-            ['minorUnits' => 500, 'currency' => Currency::Eur],
-            $money,
+            a: ['minorUnits' => 500, 'currency' => Currency::Eur],
+            b: $money,
         ));
         $this->assertFalse(Equality::equal(a: $money, b: null));
         $this->assertFalse(Equality::equal(a: 500, b: $money));
@@ -223,27 +223,27 @@ final class EqualityTest extends TestCase
 
     public function test_two_values_of_one_variant_of_a_sealed_union_with_equal_fields_are_equal(): void
     {
-        $this->assertTrue(Equality::equal(Circle::of(size: 3), Circle::of(size: 3)));
-        $this->assertTrue(Equality::equal(Drawing::of(Square::of(size: 3)), Drawing::of(Square::of(size: 3))));
+        $this->assertTrue(Equality::equal(Circle::of(3), Circle::of(3)));
+        $this->assertTrue(Equality::equal(Drawing::of(Square::of(3)), Drawing::of(Square::of(3))));
     }
 
     public function test_two_values_of_one_variant_that_differ_in_a_field_differ(): void
     {
-        $this->assertFalse(Equality::equal(Circle::of(size: 3), Circle::of(size: 4)));
-        $this->assertFalse(Equality::equal(Drawing::of(Square::of(size: 3)), Drawing::of(Square::of(size: 4))));
+        $this->assertFalse(Equality::equal(Circle::of(3), Circle::of(4)));
+        $this->assertFalse(Equality::equal(Drawing::of(Square::of(3)), Drawing::of(Square::of(4))));
     }
 
     public function test_two_variants_of_a_sealed_union_with_the_same_fields_differ(): void
     {
-        $this->assertFalse(Equality::equal(Circle::of(size: 3), Square::of(size: 3)));
-        $this->assertFalse(Equality::equal(Drawing::of(Circle::of(size: 3)), Drawing::of(Square::of(size: 3))));
+        $this->assertFalse(Equality::equal(Circle::of(3), Square::of(3)));
+        $this->assertFalse(Equality::equal(Drawing::of(Circle::of(3)), Drawing::of(Square::of(3))));
     }
 
     public function test_two_lists_with_equal_elements_in_the_same_order_are_equal(): void
     {
         $this->assertTrue(Equality::equal(
-            [1, 'two', 3.0],
-            [1, 'two', 3.0],
+            a: [1, 'two', 3.0],
+            b: [1, 'two', 3.0],
         ));
         $this->assertTrue(Equality::equal(a: [], b: []));
     }
@@ -251,36 +251,36 @@ final class EqualityTest extends TestCase
     public function test_two_lists_with_the_same_elements_in_another_order_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            ['new', 'sale'],
-            ['sale', 'new'],
+            a: ['new', 'sale'],
+            b: ['sale', 'new'],
         ));
     }
 
     public function test_two_lists_of_different_lengths_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            ['new'],
-            ['new', 'sale'],
+            a: ['new'],
+            b: ['new', 'sale'],
         ));
         $this->assertFalse(Equality::equal(
-            ['new', 'sale'],
-            ['new'],
+            a: ['new', 'sale'],
+            b: ['new'],
         ));
     }
 
     public function test_two_lists_of_equal_value_objects_are_equal(): void
     {
         $this->assertTrue(Equality::equal(
-            [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
-            [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
+            a: [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
+            b: [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
         ));
     }
 
     public function test_two_lists_of_value_objects_that_differ_in_one_element_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
-            [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 121, currency: Currency::Usd)],
+            a: [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 120, currency: Currency::Usd)],
+            b: [Money::of(minorUnits: 500, currency: Currency::Eur), Money::of(minorUnits: 121, currency: Currency::Usd)],
         ));
     }
 
@@ -294,11 +294,11 @@ final class EqualityTest extends TestCase
     public function test_two_maps_with_the_same_keys_and_equal_values_are_equal(): void
     {
         $this->assertTrue(Equality::equal(
-            ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+            a: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                 minorUnits: 120,
                 currency: Currency::Eur,
             )],
-            ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+            b: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                 minorUnits: 120,
                 currency: Currency::Eur,
             )],
@@ -308,15 +308,15 @@ final class EqualityTest extends TestCase
     public function test_two_maps_with_their_keys_in_another_order_are_equal(): void
     {
         $this->assertTrue(Equality::equal(
-            ['x' => 1, 'y' => 2],
-            ['y' => 2, 'x' => 1],
+            a: ['x' => 1, 'y' => 2],
+            b: ['y' => 2, 'x' => 1],
         ));
         $this->assertTrue(Equality::equal(
-            ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+            a: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                 minorUnits: 120,
                 currency: Currency::Eur,
             )],
-            ['south' => Money::of(minorUnits: 120, currency: Currency::Eur), 'north' => Money::of(
+            b: ['south' => Money::of(minorUnits: 120, currency: Currency::Eur), 'north' => Money::of(
                 minorUnits: 500,
                 currency: Currency::Eur,
             )],
@@ -326,28 +326,28 @@ final class EqualityTest extends TestCase
     public function test_two_maps_that_differ_in_one_value_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            ['x' => 1, 'y' => 2],
-            ['x' => 1, 'y' => 3],
+            a: ['x' => 1, 'y' => 2],
+            b: ['x' => 1, 'y' => 3],
         ));
     }
 
     public function test_two_maps_that_differ_in_one_key_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            ['x' => 1, 'y' => 2],
-            ['x' => 1, 'z' => 2],
+            a: ['x' => 1, 'y' => 2],
+            b: ['x' => 1, 'z' => 2],
         ));
     }
 
     public function test_a_map_differs_from_one_with_a_key_more(): void
     {
         $this->assertFalse(Equality::equal(
-            ['x' => 1],
-            ['x' => 1, 'y' => 2],
+            a: ['x' => 1],
+            b: ['x' => 1, 'y' => 2],
         ));
         $this->assertFalse(Equality::equal(
-            ['x' => 1, 'y' => 2],
-            ['x' => 1],
+            a: ['x' => 1, 'y' => 2],
+            b: ['x' => 1],
         ));
     }
 
@@ -355,32 +355,32 @@ final class EqualityTest extends TestCase
     {
         $this->assertFalse(Equality::equal(['x' => null], ['y' => null]));
         $this->assertFalse(Equality::equal(
-            ['x' => 1, 'y' => null],
-            ['x' => 1, 'z' => 2],
+            a: ['x' => 1, 'y' => null],
+            b: ['x' => 1, 'z' => 2],
         ));
     }
 
     public function test_two_instances_holding_equal_lists_and_maps_of_value_objects_are_equal(): void
     {
         $this->assertTrue(Equality::equal(
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            a: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur), 'south' => Money::of(
                     minorUnits: 0,
                     currency: Currency::Eur,
                 )],
             ),
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            b: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['south' => Money::of(minorUnits: 0, currency: Currency::Eur), 'north' => Money::of(
+                totalsByRegion: ['south' => Money::of(minorUnits: 0, currency: Currency::Eur), 'north' => Money::of(
                     minorUnits: 500,
                     currency: Currency::Eur,
                 )],
@@ -391,39 +391,39 @@ final class EqualityTest extends TestCase
     public function test_two_instances_that_differ_in_one_value_object_deep_inside_differ(): void
     {
         $this->assertFalse(Equality::equal(
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            a: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
             ),
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Usd),
-                    ['new'],
+            b: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Usd),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
             ),
         ));
         $this->assertFalse(Equality::equal(
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            a: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 500, currency: Currency::Eur)],
             ),
-            Order::of(
-                [LineItem::of(
-                    'A1',
-                    Money::of(minorUnits: 500, currency: Currency::Eur),
-                    ['new'],
+            b: Order::of(
+                items: [LineItem::of(
+                    sku: 'A1',
+                    price: Money::of(minorUnits: 500, currency: Currency::Eur),
+                    tags: ['new'],
                 )],
-                ['north' => Money::of(minorUnits: 499, currency: Currency::Eur)],
+                totalsByRegion: ['north' => Money::of(minorUnits: 499, currency: Currency::Eur)],
             ),
         ));
     }
@@ -431,12 +431,12 @@ final class EqualityTest extends TestCase
     public function test_two_lists_of_maps_of_lists_are_compared_all_the_way_down(): void
     {
         $this->assertTrue(Equality::equal(
-            [['tags' => ['new', 'sale']]],
-            [['tags' => ['new', 'sale']]],
+            a: [['tags' => ['new', 'sale']]],
+            b: [['tags' => ['new', 'sale']]],
         ));
         $this->assertFalse(Equality::equal(
-            [['tags' => ['new', 'sale']]],
-            [['tags' => ['new', 'sold']]],
+            a: [['tags' => ['new', 'sale']]],
+            b: [['tags' => ['new', 'sold']]],
         ));
     }
 
@@ -469,10 +469,10 @@ final class EqualityTest extends TestCase
 
     public function test_an_object_with_the_form_of_a_value_object_that_is_not_marked_as_one_equals_only_the_same_instance(): void
     {
-        $unmarked = Unmarked::of(size: 3);
+        $unmarked = Unmarked::of(3);
 
         $this->assertTrue(Equality::equal([$unmarked], [$unmarked]));
-        $this->assertFalse(Equality::equal([$unmarked], [Unmarked::of(size: 3)]));
+        $this->assertFalse(Equality::equal([$unmarked], [Unmarked::of(3)]));
     }
     // COUPLED:equality-pairs:END
 
@@ -480,15 +480,15 @@ final class EqualityTest extends TestCase
     {
         $this->assertTrue(Equality::equal(Success::of(Sku::of('A1')), Success::of(Sku::of('A1'))));
         $this->assertTrue(Equality::equal(
-            Success::of([1, 2]),
-            Success::of([1, 2]),
+            a: Success::of([1, 2]),
+            b: Success::of([1, 2]),
         ));
     }
 
     public function test_two_successes_holding_different_values_differ(): void
     {
         $this->assertFalse(Equality::equal(Success::of(Sku::of('A1')), Success::of(Sku::of('B2'))));
-        $this->assertFalse(Equality::equal(Success::of(value: 1), Success::of('1')));
+        $this->assertFalse(Equality::equal(Success::of(1), Success::of('1')));
     }
 
     public function test_two_failures_holding_the_same_error_are_equal(): void

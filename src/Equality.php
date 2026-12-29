@@ -52,10 +52,10 @@ final readonly class Equality
     {
         if (is_array($a) && is_array($b)) {
             return count($a) === count($b) && array_all(
-                $a,
-                static fn (mixed $value, int|string $key): bool => array_key_exists($key, $b) && self::same(
-                    $value,
-                    $b[$key],
+                array: $a,
+                callback: static fn (mixed $value, int|string $key): bool => array_key_exists($key, $b) && self::same(
+                    a: $value,
+                    b: $b[$key],
                 ),
             );
         }
