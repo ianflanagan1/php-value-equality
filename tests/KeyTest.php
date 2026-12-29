@@ -720,11 +720,11 @@ final class KeyTest extends TestCase
      */
     private function keyOf(Value|UnitEnum|array|string|int|float|bool|null $value): string
     {
-        $key = Key::of($value);
-        if (! $key instanceof Success) {
+        $result = Key::of($value);
+        if (! $result instanceof Success) {
             $this->fail('Expected a key.');
         }
 
-        return $key->value;
+        return $result->value;
     }
 }

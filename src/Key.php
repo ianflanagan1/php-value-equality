@@ -85,11 +85,11 @@ final readonly class Key
      */
     private static function ofValue(Value $value): Success|Failure
     {
-        $properties = self::ofArray(get_object_vars($value));
+        $result = self::ofArray(get_object_vars($value));
 
-        return $properties instanceof Success
-            ? Success::of('o' . self::ofString($value::class) . $properties->value)
-            : $properties;
+        return $result instanceof Success
+            ? Success::of('o' . self::ofString($value::class) . $result->value)
+            : $result;
     }
 
     private static function ofInteger(int $value): string
@@ -124,15 +124,15 @@ final readonly class Key
         $underIntegers = [];
         $underStrings = [];
         foreach ($value as $key => $element) {
-            $elementKey = self::keyOf($element);
-            if (! $elementKey instanceof Success) {
-                return $elementKey;
+            $result = self::keyOf($element);
+            if (! $result instanceof Success) {
+                return $result;
             }
 
             if (is_int($key)) {
-                $underIntegers[$key] = self::ofInteger($key) . $elementKey->value;
+                $underIntegers[$key] = self::ofInteger($key) . $result->value;
             } else {
-                $underStrings[$key] = self::ofString($key) . $elementKey->value;
+                $underStrings[$key] = self::ofString($key) . $result->value;
             }
         }
 
