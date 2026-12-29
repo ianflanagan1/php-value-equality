@@ -26,6 +26,10 @@ final readonly class LineItem implements Value
      */
     public static function of(string $sku, Money $price, array $tags): self
     {
-        return new self($sku, $price, $tags);
+        return new self(
+            sku: $sku,
+            price: $price,
+            tags: $tags,
+        );
     }
 }

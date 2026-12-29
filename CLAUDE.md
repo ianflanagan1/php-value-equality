@@ -16,7 +16,7 @@ Run each as `devbox run -- task <name>`:
 
 | Task | Runs |
 |---|---|
-| `fix` | Every fixer, fixes applied: `composer install`, Rector (the PHP-version set and name-all-arguments) and Pint. Fails only when a tool errors, never on a finding it can't fix |
+| `fix` | Every fixer, fixes applied: `composer install`, Rector (the PHP-version set and make-arguments-all-named-or-all-positional-in-parameter-order) and Pint. Fails only when a tool errors, never on a finding it can't fix |
 | `fix:check` | The same without fixing: Rector `--dry-run` and Pint `--test`; fails if either would change a file |
 | `lint` | The project's own rules: `composer validate`, the pinned PHP, `/cache/` in `.gitignore`, no comment that turns a check off, no tool settings of the project's own, and `coupled` |
 | `analyze` | PHPStan (level 10, with the preset's rules) and `composer audit` |

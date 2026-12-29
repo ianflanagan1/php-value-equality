@@ -155,8 +155,16 @@ final class KeyTest extends TestCase
         $price = Money::of(minorUnits: 500, currency: Currency::Eur);
 
         $this->assertTwoKeys(
-            a: LineItem::of(sku: '1e3', price: $price, tags: []),
-            b: LineItem::of(sku: '1000', price: $price, tags: []),
+            a: LineItem::of(
+                sku: '1e3',
+                price: $price,
+                tags: [],
+            ),
+            b: LineItem::of(
+                sku: '1000',
+                price: $price,
+                tags: [],
+            ),
         );
     }
 
