@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e960fe96b59d44487363860cc2ef715b",
+    "content-hash": "478d6e3935e51461f615d8ee11ecabe7",
     "packages": [
         {
             "name": "ianflanagan1/php-result-type",
@@ -12,10 +12,11 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-result-type",
-                "reference": "dbc63fcc06cb887f2ecf997b8bc4a4b42e4d9cb7"
+                "reference": "4982f2b7c4f12b9c7d696fa78a012f3574ea6568"
             },
             "require": {
-                "php": "^8.5"
+                "php": "^8.5",
+                "php-64bit": "^8.5"
             },
             "require-dev": {
                 "ianflanagan1/php-preset-ianf-strict-2": "dev-main"
@@ -45,10 +46,11 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/php-test-only",
-                "reference": "a650d246757693c83b974b48066cfdf57d02ab5e"
+                "reference": "f126fab92bf34b5289f25d4c687d0c3995835f38"
             },
             "require": {
-                "php": "^8.5"
+                "php": "^8.5",
+                "php-64bit": "^8.5"
             },
             "require-dev": {
                 "ianflanagan1/php-preset-ianf-strict-2": "dev-main"
@@ -984,7 +986,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/ian/projects/php/presets/php-preset-ianf-strict-2",
-                "reference": "07421fc4de7a287897dad0df00b5c26516819a47"
+                "reference": "b4da507c1ea2c7b01d5cbd210316229ea31a39e1"
             },
             "require": {
                 "friendsofphp/php-cs-fixer": "3.95.33",
@@ -10259,7 +10261,8 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.5"
+        "php": "^8.5",
+        "php-64bit": "^8.5"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
