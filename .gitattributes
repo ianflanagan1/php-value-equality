@@ -7,7 +7,7 @@
 /devbox.lock     export-ignore
 /Taskfile.yml    export-ignore
 /.githooks       export-ignore
-/.config/agent-worktrees.toml export-ignore
+/.config/pool-worktrees.toml export-ignore
 /CLAUDE.md       export-ignore
 /composer.lock   export-ignore
 /.gitattributes  export-ignore

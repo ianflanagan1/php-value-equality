@@ -23,7 +23,7 @@ Run each as `devbox run -- task <name>`:
 | `test:unit` | PHPUnit, every test not in the `integration` group |
 | `test:all` (alias `test`) | PHPUnit, every test |
 | `test:mutation` | Infection over `src/`, at 100% MSI and 100% covered MSI |
-| `pre-commit` | Refuses unless everything is staged, then `fix`, `lint`, `analyze`, `test:unit`, in that order, then `git add -A`; the hook and `task agent:land` run it |
+| `pre-commit` | Refuses unless everything is staged, then `fix`, `lint`, `analyze`, `test:unit`, in that order, then `git add -A`; the hook and `task pool:land` run it |
 | `check` | `fix:check`, `lint`, `analyze`, `test:all`, `test:mutation`; for CI, and changes nothing |
 
 ## Tools
@@ -66,10 +66,10 @@ The package is a library that every other PHP project requires, so nothing in `s
 - `Key::of()` returns a `Failure` holding a `KeyError` and never throws, for a value that holds an object that is no value (`NotAValue`) or `NAN` (`NotANumber`), since the core throws nothing. Each array has one form of key, integer keys in order and then string keys, because `equal()` finds a list equal to the map with its positions as keys.
 - Every function that can fail, private helpers among them, returns php-result-type's `Success<T>|Failure<E>`, `Success::of($value)` or `Failure::of($error)`; none returns `T|SomeError`. A caller tells the two apart with `instanceof Success`, which keeps the type arguments of a union, and passes a `Failure` on as it is. An error type implements `ResultErrorInterface`, which extends `Value`: an enum implements it, and a sealed union's interface extends it. Tests assert a failure with `EqualityAssertion::assertEqual(Failure::of(...), ...)`, and unwrap a success by failing the test when it isn't `instanceof Success`.
 
-Parallel agent sessions each work in a slot of the agent worktree pool
-(`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by
-`.config/agent-worktrees.toml`. A slot is at `~/agent-worktrees/php/php-value-equality/slot-NN`,
+Parallel agent sessions each work in a slot of the worktree pool
+(`task pool:start`; see `~/projects/go/pool-worktrees/README.md`), configured by
+`.config/pool-worktrees.toml`. A slot is at `~/pool-worktrees/php/php-value-equality/slot-NN`,
 so a path to anything outside the repository must not be relative:
 `devbox.json` and `composer.json` both name the preset through `$HOME`, as `composer.json` does the libraries it requires, and each slot installs its own `vendor/` from `composer.lock`.
 
-@~/projects/go/agent-worktrees/AGENT.md
+@~/projects/go/pool-worktrees/AGENT.md
