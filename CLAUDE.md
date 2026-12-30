@@ -38,13 +38,13 @@ checks. Change one there, not here: the project has no
 them. The tools keep their caches in `cache/`, which `.gitignore` ignores;
 `lint` fails without the line.
 
-The preset isn't published yet, so `composer.json` names its checkout through
+The preset isn't published yet, so `composer.json` names its clone through
 `$HOME` in a path repository, which Composer expands, and Composer links it
 into `vendor/`: a change to the preset takes effect here at once.
 `composer.lock` records the expanded path.
 
 The libraries it requires aren't published yet either, so `composer.json` names
-each one's checkout under `$HOME/projects/php/` in a path repository too, the
+each one's clone under `$HOME/projects/php/` in a path repository too, the
 libraries they require among them, since Composer reads path repositories only
 from the root package.
 
